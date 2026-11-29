@@ -291,5 +291,25 @@
     "verify": "integ(lambda x: sqrt(3)*(1 - x*x), -1, 1)",
     "verifyKind": "numeric",
     "note": "底面半径 R 的圆、垂直直径的截面为正三角形：A(x)=√3(R²−x²)，V=∫A dx=4√3R³/3。取 R=1 数值复算得 2.3094"
+  },
+  {
+    "id": "5.4-08",
+    "page": "5-4-applications",
+    "level": "中",
+    "answer": "4πa³/3（V=π∫_{-a}^{a}(a²−y²)dy）",
+    "expect": 4.1887902047863905,
+    "verify": "pi * integ(lambda y: 1 - y*y, -1, 1)",
+    "verifyKind": "numeric",
+    "note": "圆盘跨 y 轴 ⇒ 用实心圆盘而非垫圈：A(y)=π(a²−y²)，V=4πa³/3（a=1 时数值 4.18879）。若误用垫圈得 0"
+  },
+  {
+    "id": "5.4-09",
+    "page": "5-4-applications",
+    "level": "难",
+    "answer": "(√3/2)a³",
+    "expect": 0.8660254037844386,
+    "verify": "integ(lambda x: sqrt(3)*x, 0, 1)",
+    "verifyKind": "numeric",
+    "note": "边长 s=4√(ax)−2√(ax)=2√(ax)；正三角形面积 (√3/4)s²=√3ax；V=∫₀^a √3ax dx=(√3/2)a³（a=1 时 0.86603）"
   }
 ]
