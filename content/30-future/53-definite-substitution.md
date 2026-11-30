@@ -186,6 +186,10 @@ $$\sin^{3}x=\sin x\cdot\sin^{2}x=\sin x\left(1-\cos^{2}x\right).$$
 
 $$\int_0^{\pi/2}\sin^{3}x\,dx=\int_1^0\left(1-u^{2}\right)(-du)=\int_0^1\left(1-u^{2}\right)du=\left[u-\frac{u^{3}}{3}\right]_0^1=\frac23 .$$
 
+上面最后一个等号前的**找原函数**这一步，写开就是这样：把 $u-\dfrac{u^{3}}{3}$ 求导验一下，$\left(u-\dfrac{u^{3}}{3}\right)'=1-\dfrac{3u^{2}}{3}=1-u^{2}$，确实回到了被积函数，所以 $\displaystyle\int(1-u^{2})\,du=u-\frac{u^{3}}{3}$（幂函数的积分公式 $\displaystyle\int u^{n}du=\dfrac{u^{n+1}}{n+1}+C\ (n\neq-1)$ 见 [4.1 原函数与不定积分](/s/4-1-antiderivative)；$n=-1$ 时积分是 $\ln|u|+C$，不在这个公式里。这里 $n=0$ 那一项积出 $u$、$n=2$ 那一项积出 $\dfrac{u^{3}}{3}$，本题 $n=0,2$，都满足 $n\neq-1$）。
+
+**代上下限也写开**：$\left[u-\dfrac{u^{3}}{3}\right]_0^1=\left(1-\dfrac13\right)-\left(0-\dfrac{0}{3}\right)=\dfrac23-0=\dfrac23$。
+
 **注意负号**：$du=-\sin x\,dx$ 带一个负号，而上下限从 $1\to0$ 又翻了一次，两次负号抵消，最后是 $0\to1$ 的正向积分。直接用 $\int_1^0$ 然后按"上限减下限"算也可以，两种写法结果一样。
 
 :::trap
@@ -268,7 +272,9 @@ $$\int_0^1xe^{x}dx=e-(e-1)=1 .$$
 
 记 $I=\displaystyle\int_0^{\pi/2}e^{x}\cos x\,dx$。取 $u=\cos x$，$v'=e^{x}$，则 $u'=-\sin x$，$v=e^{x}$：
 
-$$I=\bigl[e^{x}\cos x\bigr]_0^{\pi/2}+\int_0^{\pi/2}e^{x}\sin x\,dx .$$
+$$I=\bigl[e^{x}\cos x\bigr]_0^{\pi/2}-\int_0^{\pi/2}(-\sin x)e^{x}\,dx=\bigl[e^{x}\cos x\bigr]_0^{\pi/2}+\int_0^{\pi/2}e^{x}\sin x\,dx .$$
+
+中间那个等号别跳：分部公式是 $\displaystyle\int_a^b u\,v'\,dx=\bigl[uv\bigr]_a^b-\int_a^b u'v\,dx$（本节开头那条，来历见 [4.3 分部积分](/s/4-3-parts)：它把"两个函数相乘的导数"反过来用），**第二项带一个减号**；这里 $u'=-\sin x$，所以 $-\displaystyle\int u'v\,dx=-\int(-\sin x)e^{x}dx$，负号乘负号得正，才变成 $+\displaystyle\int_0^{\pi/2}e^{x}\sin x\,dx$。
 
 第一项：上限处 $e^{\pi/2}\cos\dfrac\pi2=0$，下限处 $e^{0}\cos0=1$，所以 $\bigl[e^{x}\cos x\bigr]_0^{\pi/2}=0-1=-1$。
 
