@@ -147,7 +147,9 @@ for (const p of sections) {
     refCount += 1;
     if (!pids.has(m[1])) errs.push(`${p.file}: 正文题号 ${m[1]} 不在题库里`);
   }
-  const isTeaching = p.part === 'p1' || p.part === 'p2' || (p.part === 'p3' && p.chapter !== 'c6');
+  // c6 是总览、c-pre 是符号与前置的参考章：两者都不是"教学节"，不强制先看懂/入库题。
+  const isTeaching =
+    p.part === 'p1' || p.part === 'p2' || (p.part === 'p3' && p.chapter !== 'c6' && p.chapter !== 'c-pre');
   if (isTeaching) {
     // 结构守卫：教学节必须先讲"是什么"再上题，不能第一屏就是题目。
     const body = p.body || '';
