@@ -149,6 +149,19 @@ for (const p of sections) {
   }
   const isTeaching = p.part === 'p1' || p.part === 'p2' || (p.part === 'p3' && p.chapter !== 'c6');
   if (isTeaching) {
+    // 结构守卫：教学节必须先讲"是什么"再上题，不能第一屏就是题目。
+    const body = p.body || '';
+    const firstProblem = body.search(/^:::problem\b/m);
+    const head = firstProblem < 0 ? body : body.slice(0, firstProblem);
+    const hasTeachHeading = /^##\s+.*(先看懂|是什么|定义|概念|机制)/m.test(head);
+    const teachChars = head.replace(/\s+/g, '').length;
+    if (!hasTeachHeading) {
+      errs.push(`${p.file}: 教学节在出现第一道题之前没有"先看懂/定义/机制"小节——零基础读者会读不懂`);
+    } else if (teachChars < 300) {
+      errs.push(`${p.file}: 题前的讲解只有 ${teachChars} 字，太薄，不足以定义概念`);
+    }
+  }
+  if (isTeaching) {
     const mine = problems.filter((pr) => pr.page === p.slug);
     if (!mine.length) errs.push(`${p.file}: 教学章节没有任何入库题目`);
   }

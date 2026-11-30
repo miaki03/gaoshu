@@ -11,6 +11,29 @@ summary: 定积分是带符号的面积。区间可加、保号、估值、绝�
 concepts: [c-definite-integral]
 ---
 
+## 先看懂：定积分是什么
+
+### 定义
+
+把 $[a,b]$ 切成 $n$ 小段，每段里取一点 $\xi_i$，算和式 $\sum f(\xi_i)\Delta x_i$，再让分得越来越细、取极限：
+
+$$\int_a^b f(x)\,dx=\lim_{\max\Delta x_i\to0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i .$$
+
+这个数就叫**定积分**。注意它是个**数**，不是函数。
+
+### 几何意思
+
+它是曲线与 $x$ 轴之间"**带符号的面积**"：$x$ 轴上方的面积算正，下方的算负。
+
+### 常用性质
+
+| 性质 | 式子 |
+| --- | --- |
+| 线性 | $\int_a^b(\alpha f+\beta g)=\alpha\int_a^b f+\beta\int_a^b g$ |
+| 区间可加 | $\int_a^b=\int_a^c+\int_c^b$（$c$ 可在区间内外） |
+| 保号 | $f\ge0$ ⇒ $\int_a^b f\ge0$ |
+| 估值 | $m(b-a)\le\int_a^b f\le M(b-a)$ |
+
 ## 这节怎么用
 
 检测题 5-1 一共三个大题。**先做，做不动再看讲解。**
