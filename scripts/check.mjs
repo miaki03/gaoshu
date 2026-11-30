@@ -206,7 +206,55 @@ for (const p of pages) {
   if (minDepth < 0) errs.push(`${p.file}: 出现多余的 ::: 闭合`);
 }
 
-/* ── 7. answer 与 expect 一致（只对 verifyKind=numeric 的题强制） ── */
+/* ── 7. 题解不许跳步（用户 2026-11-23 追加的硬要求） ──
+   原话："题解不要写什么'易得''通过什么定理得'，除非非常简单明了或太复杂不便展开的
+   二级结论，你留一个链接到专有页面，不要直接摆个定理，我完全看不懂。"            */
+
+// 按 ::: 嵌套深度切块。:::ans 全都嵌在 :::problem 里，所以必须收任意深度的块，
+// 不能只看顶层——上一版就是这么写错的，导致 ansTotal 恒为 0、规则 7 静默空转（假绿）。
+function splitBlocks(body) {
+  const lines = body.split(/\r?\n/);
+  const out = [];
+  const stack = [];
+  lines.forEach((line, i) => {
+    const open = /^:::(\w+)/.exec(line);
+    if (open) {
+      stack.push({ kind: open[1], start: i });
+    } else if (/^:::\s*$/.test(line)) {
+      const b = stack.pop();
+      if (b) out.push({ kind: b.kind, lines: lines.slice(b.start, i + 1) });
+    }
+  });
+  return out;
+}
+
+const BANNED_IN_ANS = [
+  [/易得|易知|易证/, '易得/易知/易证'],
+  [/显然/, '显然'],
+  [/不难看出|容易看出|容易验证|不难得到/, '不难看出/容易看出'],
+  [/同理可得|同理可证/, '同理可得/同理可证'],
+  [/由[^。；\n]{0,16}(定理|引理|判别法|法则)(得|知|可|推出)/, '由…定理得/知…'],
+];
+const NAMED_THEOREM = /夹逼|零点定理|介值|最值定理|罗尔|拉格朗日|洛必达|泰勒|牛顿|变限|估值定理|积分中值|判别法/;
+let ansTotal = 0;
+for (const p of pages) {
+  if (!p.body) continue;
+  for (const b of splitBlocks(p.body)) {
+    if (b.kind !== 'ans') continue;
+    ansTotal += 1;
+    const text = b.lines.join('\n');
+    for (const [re, label] of BANNED_IN_ANS) {
+      if (re.test(text)) {
+        errs.push(`${p.file}: 题解里出现"${label}"——零基础读者跟不上。把那一步写出来，或改成 [0.3 定理速查](/s/0-3-theorems) 链接 + 一句人话`);
+      }
+    }
+    if (NAMED_THEOREM.test(text) && !text.includes('/s/')) {
+      errs.push(`${p.file}: 题解里点名了定理却没有链接。加 [0.3 定理速查](/s/0-3-theorems) 或对应小节的链接，再补一句它在这里给出什么`);
+    }
+  }
+}
+
+/* ── 8. answer 与 expect 一致（只对 verifyKind=numeric 的题强制） ── */
 for (const pr of problems) {
   if (pr.expect === undefined) continue;
   if (pr.verifyKind && pr.verifyKind !== 'numeric') continue;
@@ -273,6 +321,7 @@ console.log(`  章节页      ${pad(sections.length)}`);
 console.log(`  概念        ${pad(ledger.length)}（全部有唯一首次定义节）`);
 console.log(`  题目        ${pad(problems.length)}（正文引用 ${refCount} 处）`);
 console.log(`  ::: 块      ${pad(blockTotal)}（全部配平）`);
+console.log(`  题解        ${pad(ansTotal)}（无"易得/显然"，定理均有链接）`);
 console.log(`  内部链接    由 build.mjs 校验（含锚点），--strict 下失败即红`);
 
 if (warns.length) {

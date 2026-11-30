@@ -11,25 +11,69 @@ summary: 检测题 4-2(1) 是 8 空凑微分加 8 道计算，4-2(2) 是 6 道�
 concepts: [c-substitution]
 ---
 
-## 先看懂：换元法在干什么
+## 先看懂：把式子里的一坨换成字母，让积分变成表里的样子
 
-### 一句话
+**读之前**：这一节默认你会 5 件事：把 $x^{2}$ 求导得 $2x$，会用链式法则（外层导数乘内层导数）（[2.3 求导法则](/s/2-3-rules)）；看懂 $d(3x)=3\,dx$ 这种"求导后补一个 $dx$"的写法（[0.1 符号怎么读](/s/0-1-symbols) 第三节）；认得 4.1 的基本积分表，比如 $\int\dfrac{du}{u}=\ln|u|+C$、$\int e^{u}du=e^{u}+C$（[4.1 不定积分](/s/4-1-antiderivative)；$\ln$ 与 $e$ 见 [0.2 高中基础补丁](/s/0-2-basics) 第一节）；知道 $\sec t=\dfrac{1}{\cos t}$、$\arcsin x$ 是"正弦值等于 $x$ 的那个角"（[0.2](/s/0-2-basics) 第二、三节）；会用降次公式 $\sin^{2}t=\dfrac{1-\cos2t}{2}$ 和倍角公式 $\sin2t=2\sin t\cos t$（[0.2](/s/0-2-basics) 第二节）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
 
-积分没有"乘法公式"，但**把链式求导反过来**，就是换元法：
+### 一句话：这节学完你能做什么
 
-$$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x) .$$
+给一个像 $\int x\,e^{x^{2}}dx$、$\int\dfrac{\ln x}{x}dx$ 的积分，你要能指出哪一坨是内层、把它记成 $u$、把剩下的因子收成 $du$，算出结果再换回 $x$；给一个带 $\sqrt{a^{2}-x^{2}}$ 的积分，你要能写出 $x=a\sin t$ 和 $t$ 的范围，把根号去掉、算完再换回 $x$。
 
-### 怎么认出来（第一类：凑微分）
+### 本节的新符号
 
-看被积式里有没有"某个函数 + 它的导数"这一对。例如 $\int 2x\cos(x^{2})\,dx$ 里有 $x^{2}$ 和 $2x$，于是令 $u=x^{2}$。
+| 记号 / 术语 | 怎么读 | 什么意思 |
+| --- | --- | --- |
+| $\varphi$、$f$ | "斐（fai）"、"f" | 复合函数里，里层（内层）那个函数记作 $\varphi$、$u=\varphi(x)$，外面那一层记作 $f$。例如 $e^{x^{2}}$ 里层是 $x^{2}$，外层是取 $e$ 的幂（[0.1](/s/0-1-symbols) 第八节）。 |
+| $d(\cdot)$、$du$ | "d 括号"、"d u" | $d(\text{式子})$ 表示"求导后补一个 $dx$"：$d(\varphi(x))=\varphi'(x)\,dx$；取 $u=\varphi(x)$ 就得 $du=\varphi'(x)\,dx$。例如 $d(3x)=3\,dx$，反过来 $dx=\frac13d(3x)$（[0.1](/s/0-1-symbols) 第三节）。 |
+| 第一类换元法（凑微分） | "凑微分" | 把 $\varphi'(x)\,dx$ 整块看成 $d\varphi(x)$，积分变成 $\int f(u)\,du$；写 $u$ 只是给内层起个临时名字，最后要换回来（[0.1](/s/0-1-symbols) 第四节）。 |
+| 第二类换元法（三角代换） | "三角代换" | 主动令 $x=a\sin t$、$x=a\tan t$、$x=a\sec t$（$a>0$ 是常数），把根号里的式子凑成整个一个平方、开出来不带加减号；这里真的换了变量，算完必须换回 $x$。 |
+| $t$、$t$ 的范围 | "t"、"t 的范围" | 三角代换里替换 $x$ 的那个角，以及随代换写出的 $t$ 的区间；例如 $x=a\sin t$ 时，$t$ 的范围是 $\left[-\dfrac\pi2,\dfrac\pi2\right]$。范围决定开根号时带不带绝对值（[0.2](/s/0-2-basics) 第四节）。 |
+| $\sec t$ | "sec t" | 正割，$\sec t=\dfrac{1}{\cos t}$；$t$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 里时 $\sec t>0$（[0.2](/s/0-2-basics) 第二节）。 |
+| $\arcsin x$、$\arccos x$ | "arc sin x"、"arc cos x" | 已知正弦值或余弦值反求角：$\sin t=x$ 的那个角记作 $\arcsin x$，只在 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 里取；$\arccos x$ 在 $[0,\pi]$ 里取（[0.2](/s/0-2-basics) 第三节）。 |
+| $\operatorname{arcsec}$ | "arc sec" | 已知正割值反求角。本节正文只在 4.2-06 的易错提示里出现一次，它是 $t=\arccos\dfrac2x$ 的另一种写法，本站不要求会用。 |
+| 降次公式、倍角公式 | "降次"、"倍角" | $\sin^{2}t=\dfrac{1-\cos2t}{2}$ 把平方降成一次，$\sin2t=2\sin t\cos t$ 把二倍角拆开；三角换元算到 $\sin^{2}t$ 时要用（[0.2](/s/0-2-basics) 第二节）。 |
 
-这类不给新的积分变量，只是把 $dx$ 凑成 $d(\text{某个东西})$，所以叫**凑微分**。
+### 核心概念一：第一类换元（凑微分）——把链式求导反过来
 
-### 第二类：三角换元
+**① 人话。** 复合函数求导要"外层导数乘内层导数"。反过来看：如果被积式里外层函数和内层函数的导数正好都在，那整块就是一个复合函数求导的结果；把内层整块记成一个字母 $u$，式子就变成基本积分表里查得到的形状。
 
-被积式里有 $\sqrt{a^{2}-x^{2}}$ 这类根号时，凑微分救不了，要**主动换变量**：令 $x=a\sin t$，根号就变成 $a\cos t$，根号没了。
+**② 严格说法。** 链式法则 $\dfrac{d}{dx}f(\varphi(x))=f'(\varphi(x))\varphi'(x)$ 两边乘 $dx$，得 $d\,f(\varphi(x))=f'(\varphi(x))\varphi'(x)\,dx$，反过来读就是
 
-换完必须做三件事：换 $x$、换 $dx$、**写清 $t$ 的范围**（范围决定开根号的符号），最后换回 $x$。
+$$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x).$$
+
+左边整块 $\varphi'(x)\,dx$ 就是 $du$；这里 $dx$ 是 [0.1](/s/0-1-symbols) 第四节说的第二层身份（可以参与运算的微分）。认内层的方法：把被积式里最里面那一坨求导，看结果是不是剩下的因子；差一个常数倍就补系数，差的不是常数倍这个方法用不了。算完把 $u$ 换回 $\varphi(x)$，写 $+C$。
+
+**③ 为什么需要它。** 4.1 的表只列了基本积分公式，$\cos 3x$、$x e^{x^{2}}$、$\dfrac{\ln x}{x}$ 都不在表里。不换元就只能回定义硬算；换元后它们分别变成 $\int\cos u\,du$、$\int e^{u}du$、$\int u\,du$，全是表里的一行。检测题 4-2(1) 的 8 道计算全靠这一步。
+
+### 核心概念二：第二类换元（三角代换）——主动换掉 $x$，让根号消失
+
+**① 人话。** 根号里是 $a^{2}-x^{2}$、$a^{2}+x^{2}$、$x^{2}-a^{2}$ 这三种平方和或平方差时，式子里没有现成的内层导数可凑，得主动把 $x$ 换成一个三角函数。换完根号里变成 $\cos^{2}t$、$\sec^{2}t$、$\tan^{2}t$ 这类整个一个平方，开出来不带加减号，根号就没了，剩下 $\sin t$、$\cos t$ 的式子，可以查表。
+
+**② 严格说法。** 靠三个恒等式 $1-\sin^{2}t=\cos^{2}t$、$1+\tan^{2}t=\sec^{2}t$、$\sec^{2}t-1=\tan^{2}t$，三种代换是：
+
+| 根号 | 代换 | 写的范围 | 代换后根号 |
+| --- | --- | --- | --- |
+| $\sqrt{a^{2}-x^{2}}$ | $x=a\sin t$ | $t$ 的范围是 $\left[-\dfrac\pi2,\dfrac\pi2\right]$，这段 $\cos t\ge0$ | $a\cos t$ |
+| $\sqrt{a^{2}+x^{2}}$ | $x=a\tan t$ | $t$ 的范围是 $\left(-\dfrac\pi2,\dfrac\pi2\right)$，这段 $\sec t>0$ | $a\sec t$ |
+| $\sqrt{x^{2}-a^{2}}$（只做 $x>a$） | $x=a\sec t$ | $t$ 的范围是 $\left(0,\dfrac\pi2\right)$，这段 $\tan t>0$ | $a\tan t$ |
+
+换完四件事一件不能少：换 $x$、换 $dx$、写出 $t$ 的范围、最后换回 $x$。回代时由 $\sin t=\dfrac xa$ 反解 $t=\arcsin\dfrac xa$，这一步和写的范围对得上才成立：$\arcsin$ 只返回 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 里的角，而写的范围正是这一段。
+
+**③ 为什么需要它。** 4.1 的表里查不到 $\dfrac{\sqrt{x^{2}-4}}{x}$、$\dfrac{x^{2}}{\sqrt{1-x^{2}}}$ 这两条。代换后它们变成 $\tan^{2}t$、$\sin^{2}t$ 这类，用恒等式和降次公式就能查表积出来。检测题 4-2(2) 的 6 道题全是这个套路；不写 $t$ 的范围，开根号那一步 $\sqrt{a^{2}\cos^{2}t}=a\cos t$ 就没有依据。
+
+### 一个算到底的例子：$\displaystyle\int\dfrac{2x}{1+x^{2}}\,dx$
+
+1. 认内层：最里面那一坨是 $1+x^{2}$，记 $u=1+x^{2}$。
+2. 算 $du$：$du=(1+x^{2})'dx=2x\,dx$；被积式里正好有 $2x\,dx$，整块就是 $du$。
+3. 换进去：$\displaystyle\int\dfrac{2x}{1+x^{2}}dx=\int\dfrac{du}{u}$。
+4. 查表：$\displaystyle\int\dfrac{du}{u}=\ln|u|+C$；换回 $u=1+x^{2}$，因为 $1+x^{2}>0$，绝对值可以直接写成括号：$\ln(1+x^{2})+C$。
+5. 验算：严格验算是把结果求导化简回被积函数（链式法则见 [2.3](/s/2-3-rules)）：$\left[\ln(1+x^{2})\right]'=\dfrac{1}{1+x^{2}}\cdot2x=\dfrac{2x}{1+x^{2}}$，回到了被积函数。再用具体数字核对：$x=1$ 处被积函数值是 $\dfrac{2}{1+1}=1$；让 $x$ 从 $1$ 挪到 $1.001$，$\ln(1+1.001^{2})=\ln2.002001\approx0.694147$，而 $\ln2\approx0.693147$，差 $0.001000$，除以挪的 $0.001$ 得 $1.000$，对上了。
+
+### 容易误解的三处
+
+- 很多人以为第一类换元"不许出现 $u$、变量必须一直是 $x$"；其实是：不写 $u$、只把 $dx$ 凑成 $d\varphi(x)$ 能做，写成 $u=\varphi(x)$ 也能做，两种都对，只是最后都要换回 $x$、写 $+C$。
+- 很多人以为三角代换做完"换 $x$、换 $dx$、换回 $x$"三件事就够了；其实是四件事，还要写出 $t$ 的范围——范围保证 $\cos t\ge0$，开根号才能直接写 $\sqrt{a^{2}\cos^{2}t}=a\cos t$。
+- 很多人以为 $d(3x)$ 就等于 $dx$，于是把 $\int\cos 3x\,dx$ 写成 $\sin 3x+C$；其实是 $d(3x)=3\,dx$，$dx=\frac13d(3x)$，答案是 $\frac13\sin 3x+C$，求导验算 $\left(\frac13\sin 3x\right)'=\frac13\cos 3x\cdot3=\cos 3x$。
 
 ## 这节怎么用
 
@@ -47,9 +91,9 @@ $$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x) .$$
 
 ## 一、凑微分：把 $\varphi'(x)dx$ 看成 $d\varphi(x)$
 
-起点是复合函数求导的逆运算。复合函数求导是
+起点是复合函数求导的逆运算：复合函数求导就是"外层导数乘内层导数"，里层那个函数记作 $\varphi$（忘了就回 [2.3 求导法则](/s/2-3-rules) 查链式法则）。复合函数求导是
 $$\frac{d}{dx}f(\varphi(x))=f'(\varphi(x))\,\varphi'(x).$$
-两边同时乘 $dx$，就得到微分形式
+这里 $d(\cdot)$ 的意思是"对括号里的式子求导、再补一个 $dx$"，所以 $d(3x)=(3x)'dx=3\,dx$，反过来 $dx=\dfrac13d(3x)$；$dx$ 能像数一样乘除，是因为它是 [0.1 符号怎么读](/s/0-1-symbols) 第三、四节说的可以参与运算的微分（来历见 [2.8 微分](/s/2-8-differential)）。两边同时乘 $dx$，就得到微分形式
 $$d\,f(\varphi(x))=f'(\varphi(x))\,\varphi'(x)\,dx .$$
 反过来用：**看到 $f'(\varphi(x))\varphi'(x)dx$，就等于看到复合函数 $f(\varphi(x))$ 的微分 $d\,f(\varphi(x))$。** 于是
 
@@ -75,14 +119,14 @@ $$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x).$$
 :::ans
 **答案：$\dfrac13\sin 3x+C$。**
 
-因为是 $3x$ 而不是 $x$，先把 $3x$ 当成 $u$。由 $d(3x)=3\,dx$ 得 $dx=\dfrac13d(3x)$，所以
+因为是 $3x$ 而不是 $x$，先把 $3x$ 当成 $u$。先把 $d(\cdot)$ 这个记号说清楚：$d(\cdot)$ 就是"对括号里的式子求导、再补一个 $dx$"，所以 $d(3x)=(3x)'\,dx=3\,dx$；两边除以 $3$，得 $dx=\dfrac13d(3x)$（记号的完整解释见 [0.1 符号怎么读](/s/0-1-symbols)，$d$ 的来历见 [2.8 微分](/s/2-8-differential)）。把这句代进去：
 
 $$\int\cos 3x\,dx=\frac13\int\cos(3x)\,d(3x)=\frac13\int\cos u\,du=\frac13\sin u+C=\frac13\sin 3x+C .$$
 
 **验算**：$\left(\dfrac13\sin 3x\right)'=\dfrac13\cos 3x\cdot 3=\cos 3x$，对上了。
 
 :::trap
-这类填空**几乎全部错在系数上**。规律是 $dx=\dfrac1a\,d(ax)$——里面乘了几倍，外面就除几倍。$\int\cos 3x\,dx$ 是 $\frac13$，$\int e^{2x}dx$ 是 $\frac12$，$\int\sin 5x\,dx$ 是 $-\frac15\cos 5x$。**先补系数，再积分，最后验算求导。**
+这类填空**几乎全部错在系数上**。规律是 $dx=\dfrac1a\,d(ax)$——里面乘了几倍，外面就除几倍。$\int\cos 3x\,dx$ 是 $\frac13$，$\int e^{2x}dx$ 是 $\frac12$，$\int\sin 5x\,dx$ 是 $-\frac15\cos 5x$。**先补系数，再积分，最后验算求导。**验算要用的求导公式（$(\sin u)'=\cos u$、链式法则、乘积法则）忘了就回 [2.3 求导法则](/s/2-3-rules) 查。
 :::
 :::
 :::
@@ -131,6 +175,8 @@ $\dfrac{dx}{x}=d(\ln x)$ 这一条要背成条件反射。凡是"分母有一个
 
 凑微分只能处理"导数已经藏在式子里"的情形。遇到 $\sqrt{a^{2}-x^{2}}$ 这种根号，式子里没有现成的导数可凑，这时换成**三角函数**，让根号整体变成单项式。
 
+先把正割说清楚：$\sec t=\dfrac{1}{\cos t}$，也就是"余弦的倒数"（$\csc t=\dfrac{1}{\sin t}$、$\cot t=\dfrac{1}{\tan t}$ 同理；符号表见 [0.2 高中基础补丁](/s/0-2-basics)）。下面所有 $\sec$ 都按这个理解。
+
 原理是三个恒等式：
 
 $$1-\sin^{2}t=\cos^{2}t,\qquad 1+\tan^{2}t=\sec^{2}t,\qquad \sec^{2}t-1=\tan^{2}t .$$
@@ -141,7 +187,7 @@ $$1-\sin^{2}t=\cos^{2}t,\qquad 1+\tan^{2}t=\sec^{2}t,\qquad \sec^{2}t-1=\tan^{2}
 | $\sqrt{a^{2}+x^{2}}$ | $x=a\tan t$ | $\sqrt{a^{2}\sec^{2}t}=a\sec t$ | $t\in\left(-\frac\pi2,\frac\pi2\right)$ |
 | $\sqrt{x^{2}-a^{2}}$ | $x=a\sec t$（只处理 $x>a$） | $\sqrt{a^{2}\tan^{2}t}=a\tan t$ | $t\in\left(0,\frac\pi2\right)$，此处 $\tan t>0$ |
 
-三件事必须做全：**换 $x$、换 $dx$、最后换回 $x$**。
+四件事必须做全：**换 $x$、换 $dx$、写清 $t$ 的范围、最后换回 $x$**。
 
 答题时那句"设 $x=a\sin t$"要**把范围一起写出来**：设 $x=a\sin t$，$t\in\left[-\frac\pi2,\frac\pi2\right]$。范围不只是为了让代换可逆，更关键的是它保证 $\cos t\ge0$，开根号时才能直接写 $\sqrt{a^{2}-x^{2}}=a\cos t$ 而不带绝对值。只写"设 $x=a\sin t$"、不写范围，这一步就没有依据。
 
@@ -150,7 +196,7 @@ $$1-\sin^{2}t=\cos^{2}t,\qquad 1+\tan^{2}t=\sec^{2}t,\qquad \sec^{2}t-1=\tan^{2}
 :::
 
 :::trap
-三个最常见的错：① 换了 $x$ 忘了换 $dx$（$dx=a\cos t\,dt$ 不能丢）；② 结果停在 $t$ 上，没换回 $x$；③ 回代时把 $\sin t=x$ 直接写成 $t=x$。回代的正确做法是用恒等式反解：$\sin t=\dfrac xa$ 得 $t=\arcsin\dfrac xa$，$\cos t=\dfrac{\sqrt{a^{2}-x^{2}}}{a}$。
+三个最常见的错：① 换了 $x$ 忘了换 $dx$（$dx=a\cos t\,dt$ 不能丢）；② 结果停在 $t$ 上，没换回 $x$；③ 回代时把 $\sin t=x$ 直接写成 $t=x$。回代的正确做法是用恒等式反解：$\sin t=\dfrac xa$ 得 $t=\arcsin\dfrac xa$，$\cos t=\dfrac{\sqrt{a^{2}-x^{2}}}{a}$。（$\arcsin$ = **已知正弦值反求角**，它只返回 $\left[-\frac\pi2,\frac\pi2\right]$ 里的那个角；正因为第一步把 $t$ 圈在这个范围里，才能这样直接反解。反三角函数的表在 [0.2 高中基础补丁](/s/0-2-basics)。）
 :::
 
 :::problem id=4.2-04 level=难 source="本校检测题 4-2(2) 一、1 同类"
@@ -162,17 +208,19 @@ $$1-\sin^{2}t=\cos^{2}t,\qquad 1+\tan^{2}t=\sec^{2}t,\qquad \sec^{2}t-1=\tan^{2}
 **第二步：换进去并化简。**
 $$\int\frac{x^{2}}{\sqrt{1-x^{2}}}dx=\int\frac{\sin^{2}t}{\cos t}\cdot\cos t\,dt=\int\sin^{2}t\,dt .$$
 
-**第三步：降次。** 用 $\sin^{2}t=\dfrac{1-\cos 2t}{2}$：
+**第三步：降次。** 用降次公式 $\sin^{2}t=\dfrac{1-\cos 2t}{2}$（降次公式、下一步的倍角公式 $\sin 2t=2\sin t\cos t$ 都是高中的三角变形，忘了回 [0.2 高中基础补丁](/s/0-2-basics) 第二节查）：
 $$\int\sin^{2}t\,dt=\frac12\int(1-\cos 2t)dt=\frac t2-\frac{\sin 2t}{4}+C .$$
 
 **第四步：回代。** 用倍角公式 $\sin 2t=2\sin t\cos t$，把 $\dfrac{\sin 2t}{4}$ 写回 $x$：
 $$\frac{\sin 2t}{4}=\frac{2\sin t\cos t}{4}=\frac12 x\sqrt{1-x^{2}} .$$
-再由 $\sin t=x$ 得 $t=\arcsin x$，于是
+再由 $\sin t=x$ 得 $t=\arcsin x$（$\arcsin$ 返回的正是 $\left[-\frac\pi2,\frac\pi2\right]$ 里的角，跟第一步写死的范围一致，所以这样反解成立），于是
 $$\int\frac{x^{2}}{\sqrt{1-x^{2}}}dx=\frac12\arcsin x-\frac12x\sqrt{1-x^{2}}+C .$$
 
 **验算**：对上式求导，
 $$\frac{1}{2\sqrt{1-x^{2}}}-\frac12\left(\sqrt{1-x^{2}}-\frac{x^{2}}{\sqrt{1-x^{2}}}\right)=\frac{1}{2\sqrt{1-x^{2}}}-\frac{1-2x^{2}}{2\sqrt{1-x^{2}}}=\frac{x^{2}}{\sqrt{1-x^{2}}} .$$
 对上了。
+
+（这里用了 $(\arcsin x)'=\dfrac{1}{\sqrt{1-x^{2}}}$、乘积法则和链式法则，公式都在 [2.3 求导法则](/s/2-3-rules)。）
 
 :::key
 回代的固定动作：**先算 $\sin t$、$\cos t$、$\tan t$ 各等于 $x$ 的什么，再代进结果。** 这里是 $\sin t=x$、$\cos t=\sqrt{1-x^{2}}$、$t=\arcsin x$。三个一起列出来，就不会漏。
@@ -191,7 +239,7 @@ $$\int\frac{dx}{(1+x^{2})^{3/2}}=\int\frac{\sec^{2}t}{\sec^{3}t}dt=\int\frac{1}{
 
 根号的 $3$ 次幂和 $dx$ 带来的 $\sec^{2}t$ 刚好约掉两层，只剩 $\cos t$。
 
-**第三步：回代。** $\tan t=x$，画直角三角形（对边 $x$、邻边 $1$、斜边 $\sqrt{1+x^{2}}$），得 $\sin t=\dfrac{x}{\sqrt{1+x^{2}}}$。所以
+**第三步：回代。** $\tan t=x$ 就是说 $\tan t=\dfrac{x}{1}$：画直角三角形，对边取 $x$、邻边取 $1$，斜边按勾股定理开平方得到 $\sqrt{x^{2}+1^{2}}=\sqrt{1+x^{2}}$。而 $\sin t$ 等于对边比斜边，即 $\sin t=\dfrac{x}{\sqrt{1+x^{2}}}$。所以
 $$\int\frac{dx}{(1+x^{2})^{3/2}}=\frac{x}{\sqrt{1+x^{2}}}+C .$$
 
 **验算**：$\left(\dfrac{x}{\sqrt{1+x^{2}}}\right)'=\dfrac{\sqrt{1+x^{2}}-x\cdot\frac{x}{\sqrt{1+x^{2}}}}{1+x^{2}}=\dfrac{1}{(1+x^{2})^{3/2}}$，对上了。
@@ -214,13 +262,13 @@ $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\int\frac{2\tan t}{2\sec t}\cdot 2\sec t\tan t\
 **第三步：用 $\tan^{2}t=\sec^{2}t-1$，再查表。**
 $$2\int\tan^{2}t\,dt=2\int(\sec^{2}t-1)dt=2(\tan t-t)+C .$$
 
-**第四步：回代。** $\tan t=\dfrac{\sqrt{x^{2}-4}}{2}$，所以 $2\tan t=\sqrt{x^{2}-4}$；又 $\sec t=\dfrac x2$ 得 $t=\arccos\dfrac2x$。于是
+**第四步：回代。** $\tan t=\dfrac{\sqrt{x^{2}-4}}{2}$，所以 $2\tan t=\sqrt{x^{2}-4}$；又 $\sec t=\dfrac x2$，也就是 $\cos t=\dfrac{1}{\sec t}=\dfrac2x$，由 $\cos$ 的值反求角得 $t=\arccos\dfrac2x$（$\arccos$ = 已知余弦值反求角，见 [0.2 高中基础补丁](/s/0-2-basics)）。于是
 $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\sqrt{x^{2}-4}-2\arccos\frac2x+C .$$
 
-**验算**：在 $x=3$ 处，结果求导为 $\dfrac{3}{\sqrt5}-\dfrac{4}{3\sqrt5}=\dfrac{5}{3\sqrt5}=\dfrac{\sqrt5}{3}$，而被积函数 $\dfrac{\sqrt{9-4}}{3}=\dfrac{\sqrt5}{3}$，对上了。
+**验算**：严格验算要把结果求导、化简回被积函数；这里只代 $x=3$ 比两个数字，是为了省算，别当成通用做法。在 $x=3$ 处，结果求导为 $\dfrac{3}{\sqrt5}-\dfrac{4}{3\sqrt5}=\dfrac{5}{3\sqrt5}=\dfrac{\sqrt5}{3}$，而被积函数 $\dfrac{\sqrt{9-4}}{3}=\dfrac{\sqrt5}{3}$，对上了。
 
 :::trap
-在 $x>2$ 的范围内，$t=\operatorname{arcsec}\dfrac x2$ 和 $t=\arccos\dfrac2x$ 是同一个角，写哪个都对；若题目允许 $x<-2$，答案要分两支（这是 sec 代换最容易漏的地方），但**要保证定义域写得出来**：$\arccos\dfrac2x$ 只要求 $\left\lvert\dfrac2x\right\rvert\le1$，比 $\operatorname{arcsec}$ 好讨论。
+在 $x>2$ 的范围内，$t$ 就是一个角：$\operatorname{arcsec}\dfrac x2$（"已知正割值反求角"，本站不要求会用）和 $\arccos\dfrac2x$ 写的是同一个角，**答题写 $\arccos\dfrac2x$ 就行**；若题目允许 $x<-2$，答案要分两支（这是 sec 代换最容易漏的地方），但**要保证定义域写得出来**：$\arccos\dfrac2x$ 只要求 $\left\lvert\dfrac2x\right\rvert\le1$，定义域好讨论。
 
 回代的顺序固定：先由 $\tan t=\dfrac{\sqrt{x^{2}-4}}{2}$ 把 $2\tan t$ 换回 $\sqrt{x^{2}-4}$，再由 $\sec t=\dfrac x2$ 把 $t$ 换回 $\arccos\dfrac2x$。**先换函数值，再换角**，顺序反了容易把两个混在一起。
 :::
@@ -230,6 +278,8 @@ $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\sqrt{x^{2}-4}-2\arccos\frac2x+C .$$
 ## 速查
 
 ### 常见凑微分对照表
+
+表里"凑成"那一列全是 $d(\cdot)$ 记号：$d(\cdot)$ 就是"对括号里的式子求导、再补一个 $dx$"，所以 $d(x^{2})=2x\,dx$、$x\,dx=\dfrac12d(x^{2})$（见 [0.1 符号怎么读](/s/0-1-symbols)、[2.8 微分](/s/2-8-differential)）。
 
 | 遇到这个 | 凑成 | 典型题 |
 | --- | --- | --- |
