@@ -30,6 +30,7 @@ concepts: [c-substitution]
 | $t$、$t$ 的范围 | "t"、"t 的范围" | 三角代换里替换 $x$ 的那个角，以及随代换写出的 $t$ 的区间；例如 $x=a\sin t$ 时，$t$ 的范围是 $\left[-\dfrac\pi2,\dfrac\pi2\right]$。范围决定开根号时带不带绝对值（[0.2](/s/0-2-basics) 第四节）。 |
 | $\sec t$ | "sec t" | 正割，$\sec t=\dfrac{1}{\cos t}$；$t$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 里时 $\sec t>0$（[0.2](/s/0-2-basics) 第二节）。 |
 | $\arcsin x$、$\arccos x$ | "arc sin x"、"arc cos x" | 已知正弦值或余弦值反求角：$\sin t=x$ 的那个角记作 $\arcsin x$，只在 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 里取；$\arccos x$ 在 $[0,\pi]$ 里取（[0.2](/s/0-2-basics) 第三节）。 |
+| $\arctan x$ | "arc tan x" | 已知正切值反求角：$\tan t=x$ 的那个角记作 $\arctan x$，只在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 里取。它在速查表里出现（$t=\arctan\dfrac xa$、$d(\arctan x)=\dfrac{dx}{1+x^{2}}$），导数见 [2.3 求导法则](/s/2-3-rules)，反三角函数的表在 [0.2 高中基础补丁](/s/0-2-basics) 第三节。 |
 | $\operatorname{arcsec}$ | "arc sec" | 已知正割值反求角。本节正文只在 4.2-06 的易错提示里出现一次，它是 $t=\arccos\dfrac2x$ 的另一种写法，本站不要求会用。 |
 | 降次公式、倍角公式 | "降次"、"倍角" | $\sin^{2}t=\dfrac{1-\cos2t}{2}$ 把平方降成一次，$\sin2t=2\sin t\cos t$ 把二倍角拆开；三角换元算到 $\sin^{2}t$ 时要用（[0.2](/s/0-2-basics) 第二节）。 |
 
@@ -37,7 +38,7 @@ concepts: [c-substitution]
 
 **① 人话。** 复合函数求导要"外层导数乘内层导数"。反过来看：如果被积式里外层函数和内层函数的导数正好都在，那整块就是一个复合函数求导的结果；把内层整块记成一个字母 $u$，式子就变成基本积分表里查得到的形状。
 
-**② 严格说法。** 链式法则 $\dfrac{d}{dx}f(\varphi(x))=f'(\varphi(x))\varphi'(x)$ 两边乘 $dx$，得 $d\,f(\varphi(x))=f'(\varphi(x))\varphi'(x)\,dx$，反过来读就是
+**② 严格说法。** 把外层函数 $f$ 的原函数记成 $F$（$F'=f$），对 $F(\varphi(x))$ 用链式法则：$\dfrac{d}{dx}F(\varphi(x))=F'(\varphi(x))\varphi'(x)$，两边乘 $dx$，得 $dF(\varphi(x))=f(\varphi(x))\varphi'(x)\,dx$，反过来读就是
 
 $$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x).$$
 
@@ -91,11 +92,11 @@ $$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x).$$
 
 ## 一、凑微分：把 $\varphi'(x)dx$ 看成 $d\varphi(x)$
 
-起点是复合函数求导的逆运算：复合函数求导就是"外层导数乘内层导数"，里层那个函数记作 $\varphi$（忘了就回 [2.3 求导法则](/s/2-3-rules) 查链式法则）。复合函数求导是
-$$\frac{d}{dx}f(\varphi(x))=f'(\varphi(x))\,\varphi'(x).$$
+起点是复合函数求导的逆运算：复合函数求导就是"外层导数乘内层导数"，里层那个函数记作 $\varphi$、外层记作 $f$（忘了就回 [2.3 求导法则](/s/2-3-rules) 查链式法则）。把 $f$ 的原函数记成 $F$（$F'=f$），复合函数 $F(\varphi(x))$ 求导是
+$$\frac{d}{dx}F(\varphi(x))=f(\varphi(x))\,\varphi'(x).$$
 这里 $d(\cdot)$ 的意思是"对括号里的式子求导、再补一个 $dx$"，所以 $d(3x)=(3x)'dx=3\,dx$，反过来 $dx=\dfrac13d(3x)$；$dx$ 能像数一样乘除，是因为它是 [0.1 符号怎么读](/s/0-1-symbols) 第三、四节说的可以参与运算的微分（来历见 [2.8 微分](/s/2-8-differential)）。两边同时乘 $dx$，就得到微分形式
-$$d\,f(\varphi(x))=f'(\varphi(x))\,\varphi'(x)\,dx .$$
-反过来用：**看到 $f'(\varphi(x))\varphi'(x)dx$，就等于看到复合函数 $f(\varphi(x))$ 的微分 $d\,f(\varphi(x))$。** 于是
+$$dF(\varphi(x))=f(\varphi(x))\,\varphi'(x)\,dx .$$
+反过来用：**看到 $f(\varphi(x))\varphi'(x)dx$，就等于看到 $F(\varphi(x))$ 的微分 $dF(\varphi(x))$。** 于是
 
 $$\int f(\varphi(x))\,\varphi'(x)\,dx=\int f(u)\,du,\qquad u=\varphi(x).$$
 
@@ -189,7 +190,7 @@ $$1-\sin^{2}t=\cos^{2}t,\qquad 1+\tan^{2}t=\sec^{2}t,\qquad \sec^{2}t-1=\tan^{2}
 
 四件事必须做全：**换 $x$、换 $dx$、写清 $t$ 的范围、最后换回 $x$**。
 
-答题时那句"设 $x=a\sin t$"要**把范围一起写出来**：设 $x=a\sin t$，$t\in\left[-\frac\pi2,\frac\pi2\right]$。范围不只是为了让代换可逆，更关键的是它保证 $\cos t\ge0$，开根号时才能直接写 $\sqrt{a^{2}-x^{2}}=a\cos t$ 而不带绝对值。只写"设 $x=a\sin t$"、不写范围，这一步就没有依据。
+答题时那句"设 $x=a\sin t$"要**把范围一起写出来**：设 $x=a\sin t$，$t\in\left[-\frac\pi2,\frac\pi2\right]$。范围不只是为了让 $x$ 和 $t$ 一一对应、能从 $\sin t=\dfrac xa$ 反解出 $t$，更关键的是它保证 $\cos t\ge0$，开根号时才能直接写 $\sqrt{a^{2}-x^{2}}=a\cos t$ 而不带绝对值。只写"设 $x=a\sin t$"、不写范围，这一步就没有依据。
 
 :::key
 **这不是我的要求，是原卷的格式。** 检测题 4-2(2) 每道计算题的解答都写成"令 $x=\square$（$\square$），则 $dx=\cdots$"——**括号里印的就是 $t$ 的范围**。也就是说写范围本身就是得分点，不是可写可不写的补充说明。
@@ -239,10 +240,10 @@ $$\int\frac{dx}{(1+x^{2})^{3/2}}=\int\frac{\sec^{2}t}{\sec^{3}t}dt=\int\frac{1}{
 
 根号的 $3$ 次幂和 $dx$ 带来的 $\sec^{2}t$ 刚好约掉两层，只剩 $\cos t$。
 
-**第三步：回代。** $\tan t=x$ 就是说 $\tan t=\dfrac{x}{1}$：画直角三角形，对边取 $x$、邻边取 $1$，斜边按勾股定理开平方得到 $\sqrt{x^{2}+1^{2}}=\sqrt{1+x^{2}}$。而 $\sin t$ 等于对边比斜边，即 $\sin t=\dfrac{x}{\sqrt{1+x^{2}}}$。所以
+**第三步：回代。** $\tan t=x$ 就是说 $\tan t=\dfrac{x}{1}$：画直角三角形，对边取 $x$、邻边取 $1$。勾股定理说的是"直角三角形两条直角边的平方和等于斜边的平方"，所以斜边 $=\sqrt{x^{2}+1^{2}}=\sqrt{1+x^{2}}$。而 $\sin t$ 等于对边比斜边，即 $\sin t=\dfrac{x}{\sqrt{1+x^{2}}}$。所以
 $$\int\frac{dx}{(1+x^{2})^{3/2}}=\frac{x}{\sqrt{1+x^{2}}}+C .$$
 
-**验算**：$\left(\dfrac{x}{\sqrt{1+x^{2}}}\right)'=\dfrac{\sqrt{1+x^{2}}-x\cdot\frac{x}{\sqrt{1+x^{2}}}}{1+x^{2}}=\dfrac{1}{(1+x^{2})^{3/2}}$，对上了。
+**验算**：这里用了商法则和链式法则（[2.3 求导法则](/s/2-3-rules)）：$\left(\dfrac{x}{\sqrt{1+x^{2}}}\right)'=\dfrac{\sqrt{1+x^{2}}-x\cdot\frac{x}{\sqrt{1+x^{2}}}}{1+x^{2}}=\dfrac{1}{(1+x^{2})^{3/2}}$，对上了。
 
 :::key
 含 $1+x^{2}$ 的题用 $x=\tan t$，原因是 $1+\tan^{2}t=\sec^{2}t$ 能把"$1+$ 平方"直接压成一项，而 $\sec$ 的倒数就是 $\cos$，好积。看到 $\dfrac{1}{(1+x^{2})^{n}}$ 或 $\sqrt{1+x^{2}}$，就是这条路。
@@ -262,10 +263,10 @@ $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\int\frac{2\tan t}{2\sec t}\cdot 2\sec t\tan t\
 **第三步：用 $\tan^{2}t=\sec^{2}t-1$，再查表。**
 $$2\int\tan^{2}t\,dt=2\int(\sec^{2}t-1)dt=2(\tan t-t)+C .$$
 
-**第四步：回代。** $\tan t=\dfrac{\sqrt{x^{2}-4}}{2}$，所以 $2\tan t=\sqrt{x^{2}-4}$；又 $\sec t=\dfrac x2$，也就是 $\cos t=\dfrac{1}{\sec t}=\dfrac2x$，由 $\cos$ 的值反求角得 $t=\arccos\dfrac2x$（$\arccos$ = 已知余弦值反求角，见 [0.2 高中基础补丁](/s/0-2-basics)）。于是
+**第四步：回代。** 先由 $x=2\sec t$ 得 $\sec t=\dfrac x2$，再由 $1+\tan^{2}t=\sec^{2}t$ 得 $\tan^{2}t=\dfrac{x^{2}-4}{4}$；$t\in\left(0,\dfrac\pi2\right)$ 时 $\tan t>0$，所以取正号得 $\tan t=\dfrac{\sqrt{x^{2}-4}}{2}$，即 $2\tan t=\sqrt{x^{2}-4}$。反过来 $\cos t=\dfrac{1}{\sec t}=\dfrac2x$，由 $\cos$ 的值反求角得 $t=\arccos\dfrac2x$（$\arccos$ = 已知余弦值反求角，见 [0.2 高中基础补丁](/s/0-2-basics)）。于是
 $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\sqrt{x^{2}-4}-2\arccos\frac2x+C .$$
 
-**验算**：严格验算要把结果求导、化简回被积函数；这里只代 $x=3$ 比两个数字，是为了省算，别当成通用做法。在 $x=3$ 处，结果求导为 $\dfrac{3}{\sqrt5}-\dfrac{4}{3\sqrt5}=\dfrac{5}{3\sqrt5}=\dfrac{\sqrt5}{3}$，而被积函数 $\dfrac{\sqrt{9-4}}{3}=\dfrac{\sqrt5}{3}$，对上了。
+**验算**：严格验算要把结果求导、化简回被积函数；这里只代 $x=3$ 比两个数字，是为了省算，别当成通用做法。两项分别求导：$\left(\sqrt{x^{2}-4}\right)'=\dfrac{x}{\sqrt{x^{2}-4}}$，$\left(-2\arccos\dfrac2x\right)'=-\dfrac{4}{x\sqrt{x^{2}-4}}$（链式法则和反三角函数的导数都在 [2.3 求导法则](/s/2-3-rules)）。在 $x=3$ 处，结果求导为 $\dfrac{3}{\sqrt5}-\dfrac{4}{3\sqrt5}=\dfrac{5}{3\sqrt5}=\dfrac{\sqrt5}{3}$，而被积函数 $\dfrac{\sqrt{9-4}}{3}=\dfrac{\sqrt5}{3}$，对上了。
 
 :::trap
 在 $x>2$ 的范围内，$t$ 就是一个角：$\operatorname{arcsec}\dfrac x2$（"已知正割值反求角"，本站不要求会用）和 $\arccos\dfrac2x$ 写的是同一个角，**答题写 $\arccos\dfrac2x$ 就行**；若题目允许 $x<-2$，答案要分两支（这是 sec 代换最容易漏的地方），但**要保证定义域写得出来**：$\arccos\dfrac2x$ 只要求 $\left\lvert\dfrac2x\right\rvert\le1$，定义域好讨论。

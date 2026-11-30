@@ -14,7 +14,7 @@ concepts: [c-differentiable, c-continuity, c-differential]
 
 ## 先看懂：这一节要比哪三个性质
 
-**读之前**：这一节默认你会：算 $x^{2}$ 的导数是 $2x$；把函数值的改变量写成 $\Delta y=f(x_0+\Delta x)-f(x_0)$；知道 $|x|$ 在 $x=0$ 左边等于 $-x$、右边等于 $x$；会读 $\lim\limits_{x\to x_0}f(x)$ 这个记号；知道 $o(\Delta x)$ 是"比 $\Delta x$ 更快趋于 $0$"的意思。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
+**读之前**：这一节默认你会：算 $x^{2}$ 的导数是 $2x$；把函数值的改变量写成 $\Delta y=f(x_0+\Delta x)-f(x_0)$；知道 $|x|$ 在 $x=0$ 左边等于 $-x$、右边等于 $x$；会读 $\lim\limits_{x\to x_0}f(x)$ 这个记号；知道 $o(\Delta x)$ 是"比 $\Delta x$ 更快趋于 $0$"的意思；知道"充分条件""必要条件"是什么意思（[0.1 符号怎么读](/s/0-1-symbols) 第七节）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
 
 ### 一句话：这节学完你能做什么
 
@@ -41,7 +41,7 @@ concepts: [c-differentiable, c-continuity, c-differential]
 
 **② 严格说法**：$f$ 在 $x_0$ 的某个范围内有定义，并且
 $$\lim_{x\to x_0}f(x)=f(x_0).$$
-拆开是三件事：$f(x_0)$ 有定义；极限存在；两者相等。也可以说成左极限、右极限都存在，且都等于 $f(x_0)$。
+拆开是三件事：$f(x_0)$ 有定义；极限存在；两者相等。也可以说成左极限、右极限都存在，且都等于 $f(x_0)$（左、右极限的定义见 [1.3 函数的极限](/s/1-3-function-limit)）。
 
 **③ 为什么需要它**：可导定义里的差商，分子含 $f(x_0)$——函数在这点没定义，可导就无从谈起。连续正是在说"这一点的函数值接得上"，所以它是可导的先决条件，后面要证的"可导 ⇒ 连续"就是这件事。它的逆否说法也常用：在某点不连续，就一定不可导。逆否命题指把"若 $P$ 则 $Q$"换成"若不 $Q$ 则不 $P$"，两句话同真假（0.1 第七节）。
 
@@ -63,7 +63,7 @@ $$\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x_0+\D
 $$\Delta y=A\,\Delta x+o(\Delta x),$$
 其中 $A$ 只与 $x_0$ 有关，与 $\Delta x$ 无关。两边同除以 $\Delta x$（$\Delta x\ne0$）再让 $\Delta x\to0$：
 $$\frac{\Delta y}{\Delta x}=A+\frac{o(\Delta x)}{\Delta x}\ \longrightarrow\ A .$$
-左边是差商，极限是 $f'(x_0)$，所以 $A=f'(x_0)$。反过来，若可导，把差商与 $f'(x_0)$ 的差记作 $\alpha$（读阿尔法）且 $\alpha\to0$，则 $\Delta y=f'(x_0)\Delta x+\alpha\Delta x$，而 $\alpha\Delta x$ 除以 $\Delta x$ 得 $\alpha\to0$，即 $\alpha\Delta x=o(\Delta x)$，也可微。两个方向都通，所以一元函数里**可导与可微是同一件事**。它的记号写法是 $dy=f'(x_0)\,dx$（$dx$ 取 $\Delta x$，见 0.1 第三节）。
+左边是差商，极限是 $f'(x_0)$，所以 $A=f'(x_0)$。反过来，若可导，把差商与 $f'(x_0)$ 的差记作 $\alpha$（读阿尔法）：差商 $\to f'(x_0)$，所以这个差 $\alpha\to0$；把 $\alpha=\dfrac{\Delta y}{\Delta x}-f'(x_0)$ 两边乘 $\Delta x$，就得到 $\Delta y=f'(x_0)\Delta x+\alpha\Delta x$，而 $\alpha\Delta x$ 除以 $\Delta x$ 得 $\alpha$，它 $\to0$，即 $\alpha\Delta x=o(\Delta x)$，也可微。两个方向都通，所以一元函数里**可导与可微是同一件事**。它的记号写法是 $dy=f'(x_0)\,dx$（$dx$ 取 $\Delta x$，见 0.1 第三节）。
 
 **③ 为什么需要它**：它把 $f'(x_0)$ 从"一个极限值"变成"一个能乘的量"，于是有 $\Delta y\approx f'(x_0)\Delta x$，这是 [2.8 微分](/s/2-8-differential) 做近似计算和估误差的依据。没有它，$f'(x_0)\Delta x$ 只是凭空写出的式子，你不知道它为什么能代替 $\Delta y$。
 
@@ -113,11 +113,11 @@ $f(x)=\lvert x\rvert$ 在 $x=0$ 处**连续但不可导**。
 
 ### 可导 ⟹ 连续（能证，记住证法）
 
-设 $f$ 在 $x_0$ 可导，即 $\lim\limits_{\Delta x\to0}\dfrac{\Delta y}{\Delta x}=f'(x_0)$。要证连续，即证 $\lim\limits_{\Delta x\to0}\Delta y=0$。
+设 $f$ 在 $x_0$ 可导，即 $\lim\limits_{\Delta x\to0}\dfrac{\Delta y}{\Delta x}=f'(x_0)$。要证连续，即证 $\lim\limits_{\Delta x\to0}\Delta y=0$。这两句话为什么是一回事：$\Delta y=f(x_0+\Delta x)-f(x_0)$，所以 $\Delta y\to0$ 就是 $f(x_0+\Delta x)\to f(x_0)$，也就是 $\lim\limits_{x\to x_0}f(x)=f(x_0)$。
 
 $$\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\ \longrightarrow\ f'(x_0)\cdot0=0 .$$
 
-所以连续。
+右边这一步把"先乘再取极限"拆成"先分别取极限再相乘"：**乘积的极限 $=$ 极限的乘积**，前提是两个因子各自的极限都存在——这里一个是 $f'(x_0)$、一个是 $0$，都算得出来，这个拆法就是 [1.2 数列的极限](/s/1-2-sequence-limit) 里"四则运算"给的。于是 $\lim\limits_{\Delta x\to0}\Delta y=0$，即连续。
 
 反过来不成立：$f(x)=\lvert x\rvert$ 在 $0$ 处连续（$\lim\lvert x\rvert=0=f(0)$）；但差商是 $\dfrac{\lvert h\rvert}{h}$，$h<0$ 时 $\lvert h\rvert=-h$，比值 $\dfrac{-h}{h}=-1$，让 $h\to0^{-}$ 得左导数 $-1$；$h>0$ 时 $\lvert h\rvert=h$，比值 $\dfrac{h}{h}=1$，让 $h\to0^{+}$ 得右导数 $1$。左导数 $-1\neq$ 右导数 $1$，不可导（左、右导数的定义见 [2.1 导数的定义](/s/2-1-derivative-def)）。
 
@@ -172,9 +172,9 @@ $$dy=f'(x_0)\,dx .$$
 | 想要的反例 | 函数 | 说明 |
 | --- | --- | --- |
 | 连续但不可导 | $\lvert x\rvert$ 在 $0$ | 左右导数不等 |
-| 连续但不可导（更刁） | $x^{2/3}$ 在 $0$ | 导数 $\frac23x^{-1/3}\to\infty$（自己验证要等 [2.3 导数的运算法则](/s/2-3-rules)） |
-| 连续但不可导（振荡） | $x\sin\dfrac1x$ 在 $0$（**补充定义 $f(0)=0$ 后**） | 差商极限不存在 |
-| 可导但导数不连续 | $x^{2}\sin\dfrac1x$ 在 $0$（**补充定义 $f(0)=0$ 后**） | $f'(0)=0$，但 $f'$ 在 $0$ 不连续 |
+| 连续但不可导（更刁） | $x^{2/3}$ 在 $0$ | 导数 $\frac23x^{-1/3}$ 在 $x\to0$ 时无界（右边 $\to+\infty$、左边 $\to-\infty$）；分数指数见 [0.2 高中基础补丁](/s/0-2-basics)，完整求导要等 [2.3 导数的运算法则](/s/2-3-rules) |
+| 连续但不可导（振荡） | $x\sin\dfrac1x$ 在 $0$（**补充定义 $f(0)=0$ 后**） | 差商是 $\dfrac{h\sin\frac1h}{h}=\sin\dfrac1h$，$h\to0$ 时来回摆、没有极限 |
+| 可导但导数不连续 | $x^{2}\sin\dfrac1x$ 在 $0$（**补充定义 $f(0)=0$ 后**） | $f'(0)=0$；但 $x\ne0$ 时 $f'(x)=2x\sin\dfrac1x-\cos\dfrac1x$，$x\to0$ 时 $\cos\dfrac1x$ 来回摆，所以 $f'$ 在 $0$ 不连续（完整求导见 [2.8 微分](/s/2-8-differential)） |
 
 ## 速查
 
@@ -210,7 +210,7 @@ $$dy=f'(x_0)\,dx .$$
 :::ans
 **(C) 3 个**。
 
-- ① 真。先把"可导 $\Rightarrow$ 连续"这一步重写出来：设差商（就是 $\frac{\Delta y}{\Delta x}$，函数值的改变量除以自变量的改变量）的极限 $\lim\limits_{\Delta x\to0}\frac{\Delta y}{\Delta x}=f'(x_0)$ 存在，则 $\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\to f'(x_0)\cdot0=0$，所以 $\lim\limits_{\Delta x\to0}\Delta y=0$，即连续。再用一条逻辑：一个命题和它的**逆否命题**真假相同——"可导 $\Rightarrow$ 连续"成立，那么把两边都反过来再都否定，"不连续 $\Rightarrow$ 不可导"也成立。所以 ① 真。
+- ① 真。先把"可导 $\Rightarrow$ 连续"这一步重写出来：设差商（就是 $\frac{\Delta y}{\Delta x}$，函数值的改变量除以自变量的改变量）的极限 $\lim\limits_{\Delta x\to0}\frac{\Delta y}{\Delta x}=f'(x_0)$ 存在，则 $\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\to f'(x_0)\cdot0=0$，所以 $\lim\limits_{\Delta x\to0}\Delta y=0$，而 $\Delta y\to0$ 就是 $f(x_0+\Delta x)\to f(x_0)$，即连续。再用一条逻辑：一个命题和它的**逆否命题**真假相同——"可导 $\Rightarrow$ 连续"成立，那么把两边都反过来再都否定，"不连续 $\Rightarrow$ 不可导"也成立。所以 ① 真。
 - ② 真。"可微 $\iff$ 可导"里的 $\iff$ 是"两个方向都成立"：可微能推出可导，可导也能推出可微（一元函数里这两件事就是同一个意思，本节正文证过）。两个方向都成立，就意味着"不可导"一定"不可微"。所以 ② 真。
 - ③ 真。先补上"不连续"到底包含什么：连续要**三件事同时成立**——在 $x_0$ 有定义、$\lim\limits_{x\to x_0}f(x)$ 存在、并且它等于 $f(x_0)$。缺任何一条都是不连续，其中就包括"在 $x_0$ **根本没有定义**"这种（连函数值都没有，更谈不上"极限等于函数值"）。所以"不连续"推不出"有定义"，③ 说的"不一定有定义"为真。间断点按"极限存不存在"分成可去、跳跃、无穷、振荡几类，见 [1.6 函数的连续性与间断点](/s/1-6-continuity)。
 - ④ 假。只要举出一个"不连续但极限存在"的函数就够：$\dfrac{x^2-1}{x-1}$ 在 $x=1$ 处。算到底：$\dfrac{x^2-1}{x-1}=\dfrac{(x-1)(x+1)}{x-1}=x+1$（$x\ne1$），所以 $x\to1$ 时 $\dfrac{x^2-1}{x-1}\to1+1=2$，极限**存在**。但函数在 $x=1$ 没有定义，所以它在 $x=1$ 不连续——这正是"可去间断点"：极限存在，只是不等于函数值（或函数无定义）。所以"不连续 $\Rightarrow$ 极限一定不存在"是假的。
@@ -232,7 +232,7 @@ $$dy=f'(x_0)\,dx .$$
 :::ans
 **(B)**。
 
-- 可微 $\Rightarrow$ 连续：真。两步串起来：① 一元函数里"可微"与"可导"是同一件事（两个方向都成立，本节正文证过），所以可微就是可导；② 可导 $\Rightarrow$ 连续（$\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\to f'(x_0)\cdot0=0$，$\Delta x\to0$）。于是 可微 $\Rightarrow$ 可导 $\Rightarrow$ 连续。所以"要可微，先得连续"，连续是**必要**的。
+- 可微 $\Rightarrow$ 连续：真。两步串起来：① 一元函数里"可微"与"可导"是同一件事（两个方向都成立，本节正文证过），所以可微就是可导；② 可导 $\Rightarrow$ 连续（$\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\to f'(x_0)\cdot0=0$，$\Delta x\to0$；为什么 $\Delta y\to0$ 就等于连续，见本节"可导 $\Rightarrow$ 连续"那个证明）。于是 可微 $\Rightarrow$ 可导 $\Rightarrow$ 连续。所以"要可微，先得连续"，连续是**必要**的。
 - 连续 $\Rightarrow$ 可微：假。反例 $\lvert x\rvert$ 在 $x=0$。先验连续：$x\to0$ 时 $\lvert x\rvert\to0=\lvert0\rvert$，连续。再验可导：差商在 $\Delta x\to0^+$ 时是 $\dfrac{\lvert\Delta x\rvert-0}{\Delta x}=\dfrac{\Delta x}{\Delta x}=1$，在 $\Delta x\to0^-$ 时是 $\dfrac{\lvert\Delta x\rvert-0}{\Delta x}=\dfrac{-\Delta x}{\Delta x}=-1$，左右不相等，所以不可导（左、右导数的定义见 [2.1 导数的定义](/s/2-1-derivative-def)）；不可导就不可微。所以连续推不出可微，不充分。
 
 故"连续"是"可微"的**必要但非充分**条件。

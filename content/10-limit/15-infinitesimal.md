@@ -14,7 +14,7 @@ concepts: [c-infinitesimal, c-equivalent, c-order]
 
 ## 先看懂：无穷小的阶与"什么时候能换"
 
-**读之前**：这一节默认你会 4 件事：会读"$\lim\limits_{x\to0}f(x)=A$"（$x$ 靠近 $0$ 时 $f(x)$ 靠近 $A$，见 [1.3 函数的极限](/s/1-3-function-limit)）；知道 $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$（见 [1.4 两个重要极限](/s/1-4-two-limits)）；会用 $\cos2t$ 公式把 $1-\cos x$ 化成 $2\sin^{2}\dfrac x2$、会通分 $\dfrac{1}{\cos x}-1=\dfrac{1-\cos x}{\cos x}$（见 [0.2](/s/0-2-basics) 第二、五节）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
+**读之前**：这一节默认你会 4 件事：会读"$\lim\limits_{x\to0}f(x)=A$"（$x$ 靠近 $0$ 时 $f(x)$ 靠近 $A$，见 [1.3 函数的极限](/s/1-3-function-limit)）；知道 $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$（见 [1.4 两个重要极限](/s/1-4-two-limits)）；会用 $\cos2t$ 公式把 $1-\cos x$ 化成 $2\sin^{2}\dfrac x2$（倍角公式见 [0.2](/s/0-2-basics) 第二节）、会通分 $\dfrac{1}{\cos x}-1=\dfrac{1-\cos x}{\cos x}$（通分的完整写法见本节题 1.5-02 的答案，那里把 $1$ 写成 $\dfrac{\cos x}{\cos x}$）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
 
 ### 一句话：这节学完你能做什么
 
@@ -69,7 +69,7 @@ $$\lim\frac{\alpha}{\beta}=\lim\frac{\alpha'}{\beta'} .$$
 
 **第 2 步：用等价替换把答案算死。** 分子：由 $\cos2t=1-2\sin^{2}t$ 令 $t=\dfrac x2$，得
 $$1-\cos x=2\sin^{2}\frac x2 .$$
-而 $\sin\dfrac x2\sim\dfrac x2$，所以 $2\sin^{2}\dfrac x2\sim2\left(\dfrac x2\right)^{2}=\dfrac{x^{2}}{2}$，即 $1-\cos x\sim\dfrac{x^{2}}{2}$。分母：$\sin x\sim x$，分母是乘积可换，所以 $x\sin x\sim x\cdot x=x^{2}$。代进去：
+把 $\dfrac x2$ 看成一个整体 $\square$：只要 $\square\to0$，$\dfrac{\sin\square}{\square}$ 就趋于 $1$（[1.4 两个重要极限](/s/1-4-two-limits) 的式子把 $x$ 换成 $\square$ 也成立），所以 $\sin\dfrac x2\sim\dfrac x2$；两个量之比趋于 $1$，平方之后之比趋于 $1^{2}=1$，平方不改变等价，所以 $\sin^{2}\dfrac x2\sim\left(\dfrac x2\right)^{2}$。于是 $2\sin^{2}\dfrac x2\sim2\left(\dfrac x2\right)^{2}=\dfrac{x^{2}}{2}$，即 $1-\cos x\sim\dfrac{x^{2}}{2}$。分母：$\sin x\sim x$，分母是乘积可换，所以 $x\sin x\sim x\cdot x=x^{2}$。代进去：
 $$\lim_{x\to0}\frac{1-\cos x}{x\sin x}=\lim_{x\to0}\frac{x^{2}/2}{x^{2}}=\frac12 .$$
 **第 3 步：核对并读出阶。** 解析答案 $\dfrac12$ 与第 1 步的 $0.500\,004$ 一致。分子与 $\dfrac{x^{2}}{2}$ 等价，所以 $1-\cos x$ 是 $x$ 的二阶无穷小，与 $x^{2}$ 同阶但不等价。
 
@@ -147,7 +147,7 @@ $$\sin x\cdot\frac{1-\cos x}{\cos x}\ \sim\ x\cdot\frac{x^2/2}{1}=\frac{x^3}{2}$
 
 $$1-\cos x=2\sin^2\frac{x}{2},$$
 
-而 $\sin\dfrac x2\sim\dfrac x2$，所以
+而 $\sin\dfrac x2\sim\dfrac x2$（把 $\dfrac x2$ 看成整体 $\square$：$\square\to0$ 时 $\dfrac{\sin\square}{\square}\to1$，见 [1.4](/s/1-4-two-limits)；两个量之比趋于 $1$，平方之后之比仍是 $1$，所以平方不改变等价），所以
 
 $$2\sin^2\frac x2\sim2\left(\frac x2\right)^2=\frac{x^2}{2}.$$
 
@@ -198,7 +198,7 @@ $\arcsin$、$\arctan$ 见 [1.1 函数与初等函数](/s/1-1-functions)，$\ln$�
 求 $\lim\limits_{x\to0}\dfrac{1-\cos x}{x\sin x}$。
 
 :::ans
-$x\to0$ 时 $1-\cos x\sim\dfrac{x^2}{2}$，$\sin x\sim x$（两条都来自本节「速查」的一阶表）。
+$x\to0$ 时 $1-\cos x\sim\dfrac{x^2}{2}$，$\sin x\sim x$（$\sin x\sim x$ 来自本节「速查」的一阶表，$1-\cos x\sim\dfrac{x^2}{2}$ 来自紧跟着的「二阶、三阶」表）。
 
 **凭什么能这样换**：要算的式子是 $\dfrac{1-\cos x}{x\sin x}$——分子是 $1-\cos x$ 这一整块，分母是 $x\cdot\sin x$ 这一整块，整体只有乘除、没有加减。按[等价无穷小替换](/s/0-3-theorems)（一句话版：$x\to0$ 时，乘除位置上**整个因子**可以换成与它等价的量，极限值不变），分子换成 $\dfrac{x^2}{2}$、分母里的 $\sin x$ 换成 $x$；分母里那个 $x$ 本来就等于 $x$，不用换。
 

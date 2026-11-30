@@ -35,7 +35,11 @@ concepts: [c-chain-rule, c-product-rule, c-basic-derivatives]
 | $\sqrt{1-\sin^{2}y}$ | "根号，$1$ 减 $\sin$ 平方 $y$" | 根号里是 $1-\sin^{2}y$，不等于 $1-\sin y$。要用 $\sin^{2}y+\cos^{2}y=1$ 换成 $\cos^{2}y$ 再开根号，得 $|\cos y|$（[0.2](/s/0-2-basics) 第二节） |
 | $\ln x$、$e^{x}$ | "ln $x$"、"$e$ 的 $x$ 次方" | $\ln x$ 是以 $e\approx2.71828$ 为底的对数，$e^{x}$ 是 $e$ 的 $x$ 次方；$\ln1=0$、$\ln e=1$、$e^{0}=1$ |
 | $\arcsin x$ | "arc sin $x$" | 正弦值等于 $x$ 的那个角，角限定在 $-90°$ 到 $90°$，也就是 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$ |
+| $\arctan x$ | "arc tan $x$" | 正切值等于 $x$ 的那个角，角限定在 $-90°$ 到 $90°$，也就是 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$（两头取不到）。核心概念一的求导表、链式法则的例子里都要用它，见到别当陌生记号 |
+| $\arccos x$ | "arc cos $x$" | 余弦值等于 $x$ 的那个角，角限定在 $0°$ 到 $180°$，也就是 $[0,\pi]$。它只在求导表里占一行，本节不用它的具体值 |
 | $\pi$、弧度 | "派"、"弧度" | $\pi\approx3.14159$ 是圆周率。角的大小用弧度量，$180°$ 等于 $\pi$ 弧度，所以 $\cos1$ 里的 $1$ 是 $1$ 弧度，约 $57.3°$，不是 $1$ 度 |
+
+三个反三角记号 $\arcsin$、$\arccos$、$\arctan$ 的完整定义域、值域表和要记的具体值，见 [0.2 高中基础补丁](/s/0-2-basics) 第三节。
 
 ### 核心概念一：基本求导公式
 
@@ -87,13 +91,13 @@ $$\left[f^{-1}(y)\right]'=\frac{1}{f'(x)},\qquad\text{即}\qquad\frac{dx}{dy}=\f
 
 $x$ 与 $y$ 是同一条曲线上同一个点的两个坐标；左边那个撇是对 $y$ 求导，右边分母是对 $x$ 求导。
 
-**③ 为什么需要它**：$\arcsin x$ 的导数用定义硬算很麻烦，借它的反函数两步就出来。把 $y=\arcsin x$ 写成 $x=\sin y$，则 $\dfrac{dx}{dy}=\cos y$，由法则得 $\dfrac{dy}{dx}=\dfrac{1}{\cos y}$。接下来把分母换成只含 $x$ 的式子：由 $\sin^{2}y+\cos^{2}y=1$ 得 $\cos^{2}y=1-\sin^{2}y$，开根号得 $|\cos y|=\sqrt{1-\sin^{2}y}$；又 $x=\sin y$，所以分母就是 $\sqrt{1-x^{2}}$。最后定符号：$\arcsin$ 的角限定在 $-90°$ 到 $90°$，这段上 $\cos y\ge0$，所以 $|\cos y|=\cos y$，根号前不添负号。于是 $(\arcsin x)'=\dfrac{1}{\sqrt{1-x^{2}}}$。
+**③ 为什么需要它**：$\arcsin x$ 的导数用定义硬算很麻烦，借它的反函数两步就出来。把 $y=\arcsin x$ 写成 $x=\sin y$；查求导表 $(\sin x)'=\cos x$，把表里的 $x$ 换成 $y$（即对 $y$ 求导），得 $\dfrac{dx}{dy}=\cos y$；再用上面 ② 那条反函数求导公式（$x=f^{-1}(y)$ 时 $\dfrac{dx}{dy}=\dfrac{1}{\frac{dy}{dx}}$，两边取倒数），得 $\dfrac{dy}{dx}=\dfrac{1}{\cos y}$。接下来把分母换成只含 $x$ 的式子：由 $\sin^{2}y+\cos^{2}y=1$ 得 $\cos^{2}y=1-\sin^{2}y$，开根号得 $|\cos y|=\sqrt{1-\sin^{2}y}$；又 $x=\sin y$，所以分母就是 $\sqrt{1-x^{2}}$。最后定符号：$\arcsin$ 的角限定在 $-90°$ 到 $90°$，这段上 $\cos y\ge0$，所以 $|\cos y|=\cos y$，根号前不添负号。于是 $(\arcsin x)'=\dfrac{1}{\sqrt{1-x^{2}}}$。
 
 ### 一个算到底的例子：$[\ln(1+x^{2})]'$ 在 $x=1$ 处的值
 
 **一、认层次。** 最外层是 $\ln(\cdot)$，里层是 $u=1+x^{2}$。
 
-**二、外层求导。** 查表 $(\ln u)'=\dfrac1u$，把里层原样放进分母：$\dfrac{1}{1+x^{2}}$。这一步只是一半。
+**二、外层求导。** 查表（把表里的 $x$ 换成里层 $u$，即对 $u$ 求导）：$(\ln u)'=\dfrac1u$，把里层原样放进分母：$\dfrac{1}{1+x^{2}}$。这一步只是一半。
 
 **三、里层求导。** 用和法则，再查表里两行：
 
@@ -115,7 +119,7 @@ $$\left[\ln(1+x^{2})\right]'=\frac{1}{1+x^{2}}\cdot2x=\frac{2x}{1+x^{2}}.$$
 
 ## 锚点结果
 
-两个导数，限时 30 秒（导数就是变化率、切线斜率，定义见 [2.1 导数的定义](/s/2-1-derivative-def)；这两条的做法见上面「一个算到底的例子」）：
+两个导数，限时 30 秒（导数就是变化率、切线斜率，定义见 [2.1 导数的定义](/s/2-1-derivative-def)；第 1 条的做法见上面「一个算到底的例子」，第 2 条见下面「怎么找内层」那张表）：
 
 1. $\left[\ln(1+x^{2})\right]'=\dfrac{2x}{1+x^{2}}$
 2. $\left[\sin(e^{x})\right]'=e^{x}\cos(e^{x})$
@@ -162,10 +166,11 @@ $$y'=f'\big(g(h(x))\big)\cdot g'\big(h(x)\big)\cdot h'(x)$$
 
 最后两个可以化简：
 
-$$\left(\sqrt{1-x^2}\right)'=\frac{-x}{\sqrt{1-x^2}},\qquad
+$$\left(\sqrt{1-x^2}\right)'=\frac{-x}{\sqrt{1-x^2}}$$
+
+$$\left(\arctan\frac1x\right)'=\frac{1}{1+\frac1{x^2}}\cdot\left(-\frac1{x^2}\right)=-\frac{1}{1+x^2}$$
 
 <!-- ex: 2.3-e1 -->
-\left(\arctan\frac1x\right)'=\frac{1}{1+\frac1{x^2}}\cdot\left(-\frac1{x^2}\right)=-\frac{1}{1+x^2}$$
 
 :::practice
 链式法则的方向只有一个：**从外往里剥**。剥的时候把内层**原样抄下来**（不要急着化简），最后再乘内层的导数。抄错内层是最容易丢分的地方——尤其当内层很长的时候，用括号把它整个包住。
@@ -177,7 +182,7 @@ $$\left(\sqrt{1-x^2}\right)'=\frac{-x}{\sqrt{1-x^2}},\qquad
 
 $$\left[f^{-1}(y)\right]'=\frac{1}{f'(x)} .$$
 
-例：$y=\arcsin x$ 的导数。由 $x=\sin y$ 得 $\dfrac{dx}{dy}=\cos y$，故
+例：$y=\arcsin x$ 的导数。由 $x=\sin y$ 查表得 $\dfrac{dx}{dy}=\cos y$（求导表里的 $x$ 换成 $y$），故
 
 $$(\arcsin x)'=\frac{1}{\cos y}=\frac{1}{\sqrt{1-\sin^2 y}}=\frac{1}{\sqrt{1-x^2}} .$$
 

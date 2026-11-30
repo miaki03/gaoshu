@@ -14,7 +14,7 @@ concepts: [c-important-limits, c-squeeze, c-one-to-infinity]
 
 ## 先看懂：两个重要极限为什么分别等于 1 和 e
 
-**读之前**：这一节默认你会四件事：会用 $\lim\limits_{x\to0}$ 和 $\lim\limits_{x\to\infty}$ 这两个记号（1.3 讲过），会算 $\sin 0=0$、$\cos 0=1$，记得 $\tan x=\dfrac{\sin x}{\cos x}$，还会把 $\dfrac{x+2}{x-1}$ 化成 $1+\dfrac{3}{x-1}$（分离常数，见 [0.2](/s/0-2-basics) 第 9.3 节）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
+**读之前**：这一节默认你会四件事：会用 $\lim\limits_{x\to0}$ 和 $\lim\limits_{x\to\infty}$ 这两个记号（$\lim\limits_{x\to0}$ 见 [1.3](/s/1-3-function-limit)；$\lim\limits_{x\to\infty}$ 就是 [1.2](/s/1-2-sequence-limit) 的 $n\to\infty$ 把下标换成 $x$：$x$ 越来越大、没有上界），会算 $\sin 0=0$、$\cos 0=1$，记得 $\tan x=\dfrac{\sin x}{\cos x}$，还会把 $\dfrac{x+2}{x-1}$ 化成 $1+\dfrac{3}{x-1}$（分离常数，见 [0.2](/s/0-2-basics) 第 9.3 节）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
 
 ### 一句话：这节学完你能做什么
 
@@ -50,7 +50,7 @@ $$\lim_{\square\to0}\frac{\sin\square}{\square}=1 .$$
 
 **② 严格说法。**
 $$\lim_{x\to\infty}\left(1+\frac1x\right)^{x}=e,\qquad \lim_{x\to0}(1+x)^{\frac1x}=e .$$
-两个是同一个极限，令 $t=\dfrac1x$ 就互换。推广：$\square\to0$ 时 $(1+\square)^{\frac1\square}\to e$。$e$ 不是字母，是具体的数。
+两个是同一个极限：令 $t=\dfrac1x$，则 $x\to\infty$ 时 $t\to0^{+}$、$x=\dfrac1t$，代进去得 $\left(1+\frac1x\right)^{x}=(1+t)^{\frac1t}$，就变成右边那个式子。推广：$\square\to0$ 时 $(1+\square)^{\frac1\square}\to e$。$e$ 不是字母，是具体的数。
 
 **③ 为什么需要它。** $1^{\infty}$ 型是未定式：底数趋于 $1$，指数趋于无穷，看上去像"$1$ 的任何次方都是 $1$"；但底数一直大于 $1$、只是很接近 $1$，被指数一放大，结果可大可小。它给出这类问题的基准答案，$e^{x}$、$\ln x$ 都建在它上面。
 
@@ -60,7 +60,7 @@ $$\lim_{x\to\infty}\left(1+\frac1x\right)^{x}=e,\qquad \lim_{x\to0}(1+x)^{\frac1
 
 **② 严格说法。** 把底数记作 $u$、指数记作 $v$，设 $u\to1$、$v\to\infty$，且 $\lim v(u-1)$ 存在，记作 $L$，则
 $$\lim u^{v}=e^{L}=\exp(L) .$$
-来源：$u^{v}=e^{v\ln u}$，而 $u-1\to0$ 时 $\ln u=\ln\bigl(1+(u-1)\bigr)\sim u-1$，所以指数上的 $v\ln u$ 可换成 $v(u-1)$。固定三步：第一，底数写成 $1+\square$ 且 $\square\to0$；第二，算 $\lim v\square=L$；第三，写 $e^{L}$——多出来的指数跑到 $e$ 的右上角，这一步用到连续函数求极限可以搬进函数里（1.6 才定义连续）。
+来源：$u^{v}=e^{v\ln u}$，而 $u-1\to0$ 时 $\ln u=\ln\bigl(1+(u-1)\bigr)\sim u-1$（$\ln(1+t)$ 与 $t$ 的比值趋于 $1$，本节题 1.4-03 会算，详见 [1.5 等价无穷小](/s/1-5-infinitesimal)），所以指数上的 $v\ln u$ 可换成 $v(u-1)$。固定三步：第一，底数写成 $1+\square$ 且 $\square\to0$；第二，算 $\lim v\square=L$；第三，写 $e^{L}$——多出来的指数跑到 $e$ 的右上角，这一步用到连续函数求极限可以搬进函数里（1.6 才定义连续）。
 
 **③ 为什么需要它。** 考试里的 $1^{\infty}$ 型，底数通常是多项式分式，先做分离常数写成 $1+\square$（做法见 [0.2](/s/0-2-basics) 第 9.3 节）；代值只得到 $1^{\infty}$，不是个数，猜"是 $1$"或"是无穷"都可能错。算法把问题降成算一个分式极限 $\lim v\square$。
 
@@ -70,7 +70,7 @@ $$\lim u^{v}=e^{L}=\exp(L) .$$
 
 **② 严格说法。** **夹逼准则**：若 $g\le f\le h$，且 $\lim g=\lim h=A$，则 $\lim f=A$。**单调有界准则**：数列单调且有界，则极限存在。
 
-**③ 为什么需要它。** $\sin$、$\cos$、$(-1)^{n}$ 这类量来回摆，本身没有极限，直接算算不出来；乘上无穷小后被夹住，就能断定极限是 $0$。第一个重要极限本身也是夹逼证出来的，没有它连 $\dfrac{\sin x}{x}\to1$ 都没依据。
+**③ 为什么需要它。** $\sin n$、$\cos n$（$n\to\infty$）或 $\sin\dfrac1x$（$x\to0$）这类来回摆的有界量本身没有极限，直接算算不出来；乘上无穷小后被夹住，乘积极限才是 $0$。第一个重要极限本身也是夹逼证出来的，没有它连 $\dfrac{\sin x}{x}\to1$ 都没依据。
 
 ### 一个算到底的例子：$\lim\limits_{x\to0}(1+2x)^{\frac1x}$
 
@@ -144,7 +144,7 @@ $$
 \lim_{x\to0}(1+x)^{\frac1x}=e
 $$
 
-两者是同一个极限（令 $t=\frac1x$ 互换）。**它的一般形状是 $1^{\infty}$ 型**：底数趋于 $1$，指数趋于 $\infty$。
+两者是同一个极限（令 $t=\frac1x$ 互换，推导见上面「先看懂」的核心概念二）。**它的一般形状是 $1^{\infty}$ 型**：底数趋于 $1$，指数趋于 $\infty$。
 
 **推广**：只要 $\square\to0$，就有 $(1+\square)^{\frac1\square}\to e$。
 
@@ -162,7 +162,7 @@ $$
 \lim u^{v}=\exp\!\left(\lim v\,(u-1)\right)
 $$
 
-**为什么**：写 $u^{v}=e^{v\ln u}$，而 $\ln u=\ln\big(1+(u-1)\big)\sim u-1$（因为 $u-1\to0$），所以 $v\ln u\sim v(u-1)$。指数上换成等价的 $v(u-1)$ 不影响极限（指数函数的连续性）。
+**为什么**：写 $u^{v}=e^{v\ln u}$，而 $\ln u=\ln\big(1+(u-1)\big)\sim u-1$（即 [1.5](/s/1-5-infinitesimal) 要证的 $\ln(1+t)\sim t$，这里 $t=u-1\to0$），所以 $v\ln u\sim v(u-1)$。指数上换成等价的 $v(u-1)$ 不影响极限（指数函数的连续性）。
 
 **固定三步**：
 
@@ -209,7 +209,12 @@ $$\lim_{x\to0}x\sin\frac1x=0$$
 | $\lim\dfrac{\arcsin x}{x}$ | $1$ |
 | $\lim\dfrac{\arctan x}{x}$ | $1$ |
 | $\lim(1+ax)^{\frac bx}$ | $e^{ab}$ |
-| $\lim\left(1+\dfrac{a}{x}\right)^{bx}$ | $e^{ab}$ |
+
+$x\to\infty$ 时还有一条，注意它的极限过程是 $x\to\infty$（上表都是 $x\to0$）：
+
+| 极限 | 值 |
+| --- | --- |
+| $\lim\limits_{x\to\infty}\left(1+\dfrac{a}{x}\right)^{bx}$ | $e^{ab}$ |
 
 ### $1^{\infty}$ 型速判
 
@@ -217,7 +222,7 @@ $$\lim_{x\to0}x\sin\frac1x=0$$
 | --- | --- |
 | 底数 $\to1$，指数 $\to\infty$ | 取 $e^{\lim v(u-1)}$ |
 | 底数形如 $\dfrac{\text{多项式}}{\text{多项式}}$ | 先做除法变成 $1+\dfrac{c}{x+\cdots}$ |
-| 底数是 $(\cos x)^{1/x^2}$ 之类 | 先写 $\cos x=1+(\cos x-1)$，$\square=\cos x-1\sim-\frac{x^2}{2}$ |
+| 见到 $(\cos x)^{1/x^{2}}$ 这种式子（底数 $\cos x$、指数 $\dfrac{1}{x^{2}}$） | 先写 $\cos x=1+(\cos x-1)$，$\square=\cos x-1\sim-\frac{x^2}{2}$ |
 
 ## 题
 

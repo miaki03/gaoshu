@@ -13,7 +13,7 @@ concepts: [c-parts]
 
 ## 先看懂：分部积分——把算不出的积分换成算得出的
 
-**读之前**：这一节默认你会 5 件事：会算 $x^{2}$、$e^{x}$、$\ln x$、$\cos x$ 的导数，比如 $(x^{2})'=2x$、$(\cos x)'=-\sin x$（[2.3 求导法则](/s/2-3-rules)）；会背乘积求导 $(uv)'=u'v+uv'$（[2.3](/s/2-3-rules)）；会读微分记号 $du=u'\,dx$，即"求导后补 $dx$"（[2.8 微分](/s/2-8-differential)、[0.1 符号怎么读](/s/0-1-symbols) 第三节）；知道 $\arctan x$ 是"正切值等于 $x$ 的那个角"，会用 $(\arctan x)'=\dfrac{1}{1+x^{2}}$（[0.2 高中基础补丁](/s/0-2-basics) 第三节）；会把分子分母同次的式子拆开，$\dfrac{x^{2}}{1+x^{2}}=1-\dfrac{1}{1+x^{2}}$（[0.2](/s/0-2-basics) §5.3）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
+**读之前**：这一节默认你会 6 件事：会算 $x^{2}$、$e^{x}$、$\ln x$、$\sin x$、$\cos x$ 的导数，比如 $(x^{2})'=2x$、$(\sin x)'=\cos x$、$(\cos x)'=-\sin x$（[2.3 求导法则](/s/2-3-rules)）；认得 [4.1 基本积分表](/s/4-1-antiderivative) 上的几条，$\int e^{x}dx=e^{x}$、$\int\sin x\,dx=-\cos x$、$\int\dfrac{dx}{1+x^{2}}=\arctan x$；会背乘积求导 $(uv)'=u'v+uv'$（[2.3](/s/2-3-rules)）；会读微分记号 $du=u'\,dx$，即"求导后补 $dx$"（[2.8 微分](/s/2-8-differential)、[0.1 符号怎么读](/s/0-1-symbols) 第三节）；知道 $\arctan x$ 是"正切值等于 $x$ 的那个角"，会用 $(\arctan x)'=\dfrac{1}{1+x^{2}}$（[0.2 高中基础补丁](/s/0-2-basics) 第三节）；会把分子分母同次的式子拆开，$\dfrac{x^{2}}{1+x^{2}}=1-\dfrac{1}{1+x^{2}}$（[0.2](/s/0-2-basics) §5.3）。符号不认识先查 [0.1 符号怎么读](/s/0-1-symbols)；高中知识忘了查 [0.2 高中基础补丁](/s/0-2-basics)。
 
 ### 一句话：这节学完你能做什么
 
@@ -60,13 +60,13 @@ $$\int u\,dv=\int uv'\,dx=\int (uv)'\,dx-\int u'v\,dx=uv-\int v\,du .$$
 
 **① 人话。** 还有一类题，分部一次后换出来的积分形状跟原来一样，只是 $\sin$ 变 $\cos$；再分部一次，右边又冒出最开始那个积分。这时不再往下分部，而是把它当成未知数（记作 $I$）：整条式子成了关于 $I$ 的一次方程，移项、除以 2 解出来。
 
-**② 严格说法。** 以 $I=\int e^{x}\sin x\,dx$ 为例。第一次取 $u=\sin x$、$dv=e^{x}dx$，得
+**② 严格说法。** 以 $I=\int e^{x}\sin x\,dx$ 为例。第一次取 $u=\sin x$、$dv=e^{x}dx$，于是 $du=\cos x\,dx$、$v=e^{x}$，代公式得
 
 $$I=e^{x}\sin x-\int e^{x}\cos x\,dx .$$
 
-第二次对 $\int e^{x}\cos x\,dx$ 仍取三角函数当 $u$（$u=\cos x$、$dv=e^{x}dx$），得
+第二次对 $\int e^{x}\cos x\,dx$ 仍取三角函数当 $u$（$u=\cos x$、$dv=e^{x}dx$），算出 $du=-\sin x\,dx$、$v=e^{x}$；代进 $-\int v\,du$ 时，$-\sin x$ 与公式里的负号合成 $+$，得
 
-$$\int e^{x}\cos x\,dx=e^{x}\cos x+\int e^{x}\sin x\,dx=e^{x}\cos x+I .$$
+$$\int e^{x}\cos x\,dx=e^{x}\cos x-\int e^{x}(-\sin x)\,dx=e^{x}\cos x+\int e^{x}\sin x\,dx=e^{x}\cos x+I .$$
 
 代回：$I=e^{x}\sin x-e^{x}\cos x-I$，即 $2I=e^{x}(\sin x-\cos x)$，所以
 
@@ -267,7 +267,7 @@ $$\int x\arctan x\,dx=\frac{x^{2}}{2}\arctan x-\frac12\int\frac{x^{2}}{1+x^{2}}d
 
 **处理剩下的积分。** 分子和分母的最高次数都是 $2$，先做除法拆成"常数 + 真分式"（方法见 [0.2 高中基础补丁](/s/0-2-basics)）：
 $$\frac{x^{2}}{1+x^{2}}=\frac{(1+x^{2})-1}{1+x^{2}}=1-\frac{1}{1+x^{2}} .$$
-所以
+$1$ 的原函数是 $x$，$\dfrac{1}{1+x^{2}}$ 的原函数是 $\arctan x$（[4.1 基本积分表](/s/4-1-antiderivative)），所以
 $$\int\frac{x^{2}}{1+x^{2}}dx=x-\arctan x .$$
 
 **合起来。**
@@ -294,8 +294,8 @@ $e^{x}\sin x$、$e^{x}\cos x$ 这类，分部两次之后右边又出现原来�
 **第一次。** 取 $u=\sin x$，$dv=e^{x}dx$。则 $du=\cos x\,dx$，$v=e^{x}$，
 $$I=e^{x}\sin x-\int e^{x}\cos x\,dx .$$
 
-**第二次。** 对 $\int e^{x}\cos x\,dx$ **继续用同样的取法**（这次 $u$ 仍取三角函数那一侧，$dv=e^{x}dx$）：$u=\cos x$，$dv=e^{x}dx$，$du=-\sin x\,dx$（$(\cos x)'=-\sin x$，[2.3](/s/2-3-rules)），$v=e^{x}$，于是
-$$\int e^{x}\cos x\,dx=e^{x}\cos x+\int e^{x}\sin x\,dx=e^{x}\cos x+I .$$
+**第二次。** 对 $\int e^{x}\cos x\,dx$ **继续用同样的取法**（这次 $u$ 仍取三角函数那一侧，$dv=e^{x}dx$）：$u=\cos x$，$dv=e^{x}dx$，$du=-\sin x\,dx$（$(\cos x)'=-\sin x$，[2.3](/s/2-3-rules)），$v=e^{x}$，代进 $-\int v\,du$（两个负号相乘得正），于是
+$$\int e^{x}\cos x\,dx=e^{x}\cos x-\int e^{x}(-\sin x)\,dx=e^{x}\cos x+\int e^{x}\sin x\,dx=e^{x}\cos x+I .$$
 
 **代回去。**
 $$I=e^{x}\sin x-\left(e^{x}\cos x+I\right)=e^{x}\sin x-e^{x}\cos x-I .$$
