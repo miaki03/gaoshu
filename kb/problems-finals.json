@@ -1,0 +1,1450 @@
+[
+ {
+  "id": "2024A-F1",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "1",
+  "expect": 1,
+  "verify": "float(bool((exp(0)+0-2) < 0 and (exp(1)+1-2) > 0 and d1(lambda x: exp(x)+x-2, 0.0) > 0))",
+  "verifyKind": "proxy",
+  "note": "f'=e^x+1>0 故严格递增至多一根；f(0)<0<f(1) 由零点定理至少一根，正好 1 根",
+  "topic": "零点定理与实根个数",
+  "section": [
+   "1-7-continuous-props",
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024A-F2",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "-27",
+  "expect": -27,
+  "verify": "min([x**4-4*x**3 for x in [0,1,2,3,4]])",
+  "verifyKind": "numeric",
+  "note": "驻点 x=3（f'=4x^2(x-3)），与端点 x=0,4 比：f(3)=81-108=-27 最小",
+  "topic": "闭区间上的最小值",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024A-F3",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "(2,1)",
+  "expect": 2,
+  "verify": "solve(lambda x: d2(lambda t: t**3-6*t**2+12*t-7, x), 1.0, 3.0)",
+  "verifyKind": "proxy",
+  "note": "f''=6(x-2) 在 x=2 变号故为拐点；纵坐标 f(2)=1（expect 是横坐标）",
+  "topic": "拐点坐标",
+  "section": [
+   "3-5-concavity",
+   "2-4-higher"
+  ]
+ },
+ {
+  "id": "2024A-F4",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "y=1",
+  "expect": 1,
+  "verify": "lim(lambda x: exp(1/x), 'inf')",
+  "verifyKind": "numeric",
+  "note": "x→±∞ 时 1/x→0，e^(1/x)→e^0=1，故水平渐近线 y=1",
+  "topic": "水平渐近线",
+  "section": [
+   "3-5-concavity",
+   "1-3-function-limit"
+  ]
+ },
+ {
+  "id": "2024A-F5",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "F(sin x)+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: sin(x)**3/3, 0.7) - sin(0.7)**2*cos(0.7)) < 1e-5 and abs(d1(lambda x: sin(x)**3/3, -0.4) - sin(-0.4)**2*cos(-0.4)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "原卷该题只有 1 个空（与 F8 同版式）；令 u=sin x，du=cos x dx，∫f(u)du=F(u)+C，换回得 F(sin x)+C",
+  "topic": "凑微分求不定积分",
+  "section": [
+   "4-2-substitution",
+   "4-1-antiderivative"
+  ]
+ },
+ {
+  "id": "2024A-F6",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "3e^{-1}",
+  "expect": 1.103638323514327,
+  "verify": "d1(lambda x: integ(lambda t: exp(-t*t), 0, x**3), 1.0)",
+  "verifyKind": "numeric",
+  "tol": 0.001,
+  "note": "变上限积分求导要乘上限导数：Φ'=e^(-x^6)·3x^2，x=1 得 3/e",
+  "topic": "变上限积分求导",
+  "section": [
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024A-F7",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "3π/4",
+  "expect": 2.356194490192345,
+  "verify": "integ(lambda x: sqrt(max(0.0, 3-x*x)), 0, sqrt(3))",
+  "verifyKind": "numeric",
+  "note": "y=√(3-x²) 是半径 √3 的上半圆，[0,√3] 上积分为整圆的 1/4，即 3π/4",
+  "topic": "定积分的几何意义",
+  "section": [
+   "5-1-concept",
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024A-F8",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "tan x+2arcsin x+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: tan(x)+2*asin(x), 0.3) - (1/cos(0.3)**2 + 2/sqrt(1-0.3**2))) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "(tan x)'=sec²x、(arcsin x)'=1/√(1-x²)，故原函数 tan x+2arcsin x+C",
+  "topic": "不定积分的基本公式",
+  "section": [
+   "4-1-antiderivative",
+   "2-3-rules"
+  ]
+ },
+ {
+  "id": "2024A-F9",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "1",
+  "expect": 1,
+  "verify": "integ(lambda x: abs(x), -1, 1)",
+  "verifyKind": "numeric",
+  "note": "|x| 是偶函数，积分=2∫_0^1 x dx=1；或按 0 分段各得 1/2",
+  "topic": "绝对值函数的定积分",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024A-F10",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "-2",
+  "expect": -2,
+  "verify": "integ(lambda x: x*cos(x), 0, pi)",
+  "verifyKind": "numeric",
+  "note": "分部积分得原函数 xsin x+cos x，代入 (0-1)-(0+1)=-2",
+  "topic": "分部积分求定积分",
+  "section": [
+   "4-3-parts",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024A-C1",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool((1-(-1)**2) == (1-1**2) and exp(-1) != exp(1) and abs(d1(lambda x: 1-x*x, 0.4) + 0.8) < 1e-6))",
+  "verifyKind": "manual",
+  "note": "1-x² 连续可导且两端为 0；e^x 两端不等、|sin x| 在 0 不可导、1/x² 在 0 无定义",
+  "topic": "罗尔定理的条件",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2024A-C2",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(max(abs(cos(2*x)-(1-2*x**2))/x**3 for x in [0.1, 0.05, 0.02, 0.01]) < 0.1 and min(abs(cos(2*x)-(1-2*x**2))/x**4 for x in [0.1, 0.05, 0.02, 0.01]) > 0.5))",
+  "verifyKind": "proxy",
+  "note": "cos2x=1-2x²+(2/3)x⁴+o(x⁴)，余项是 o(x³) 但不是 o(x⁴)，故只有 A 对",
+  "topic": "麦克劳林公式与佩亚诺余项",
+  "section": [
+   "3-3-taylor"
+  ]
+ },
+ {
+  "id": "2024A-C3",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(d2(lambda x: x**3/6, 0.0)) < 1e-4 and d2(lambda x: x**3/6, 0.3) > 0 and d2(lambda x: x**3/6, -0.3) < 0))",
+  "verifyKind": "proxy",
+  "note": "f'' 递增且 f''(x0)=0 得左负右正，凹凸性改变故为拐点；f' 在 x0 取极小，f 单调递增无极值",
+  "topic": "极值拐点与二阶导符号",
+  "section": [
+   "3-5-concavity",
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024A-C4",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "C",
+  "expect": 1,
+  "verify": "float(bool(d1(lambda x: x*x+2/x, 2.0) > 0 and d1(lambda x: x*x+2/x, 0.5) < 0 and d1(lambda x: x*x+2/x, -1.0) < 0))",
+  "verifyKind": "proxy",
+  "note": "f'=2(x³-1)/x²，符号由 x-1 决定（x²+x+1>0），故递增区间 [1,+∞)",
+  "topic": "单调递增区间",
+  "section": [
+   "3-4-extrema",
+   "2-3-rules"
+  ]
+ },
+ {
+  "id": "2024A-C5",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(d2(lambda x: x**4-6*x**3+12*x**2+9*x-6, 1.5) < 0 and d2(lambda x: x**4-6*x**3+12*x**2+9*x-6, 0.5) > 0 and d2(lambda x: x**4-6*x**3+12*x**2+9*x-6, 2.5) > 0))",
+  "verifyKind": "proxy",
+  "note": "f''=12(x-1)(x-2)，1<x<2 时 f''<0（同济口径为凸），凸区间 [1,2]",
+  "topic": "曲线的凸区间",
+  "section": [
+   "3-5-concavity",
+   "2-4-higher"
+  ]
+ },
+ {
+  "id": "2024A-C6",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x**3/3, 0.7) - 0.7**2) < 1e-6 and abs(d1(lambda x: x**3/3, -0.4) - (-0.4)**2) < 1e-6))",
+  "verifyKind": "manual",
+  "note": "d/dx∫f=f、d∫f=f dx、∫F'dx=F+C、∫dF=F+C 四条都是求导与不定积分互逆，全对选 D",
+  "topic": "微分与不定积分的关系",
+  "section": [
+   "4-1-antiderivative",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024A-C7",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(integ(lambda x: 2*x-1, 0, 1)) < 1e-9 and (2*1-1) > 0))",
+  "verifyKind": "proxy",
+  "note": "D 由整体推局部不成立：f=2x-1 时 ∫_0^1 f=0≤0 但 f(1)=1>0；ABC 均为定积分性质",
+  "topic": "定积分的不等式性质",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2024A-C8",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "0",
+  "expect": 0,
+  "verify": "integ(lambda x: sin(2*x), 0, pi)/pi",
+  "verifyKind": "numeric",
+  "note": "平均值=(1/π)∫_0^π sin2x dx=(1/π)·0=0，正负两块面积抵消",
+  "topic": "定积分求平均值",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024A-C9",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(integ(lambda x: cos(x)/(2+sin(x)), pi/2, 3*pi/2) - integ(lambda t: 1/(2+t), 1, -1)) < 1e-6 and abs(integ(lambda x: cos(x)/(2+sin(x)), 0, pi/2) - integ(lambda t: 1/(2+t), 0, pi/2)) > 0.1))",
+  "verifyKind": "proxy",
+  "note": "t=sin x 时 cos x dx=dt，上限换成 sin 值：π/2→3π/2 对应 1→-1，只有 D 对",
+  "topic": "定积分换元法的换限",
+  "section": [
+   "5-3-substitution",
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2024A-C10",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "4/3",
+  "expect": 1.3333333333333333,
+  "verify": "integ(lambda x: sqrt(x)-x/2, 0, 4)",
+  "verifyKind": "numeric",
+  "note": "交点 x=0,4，√x 在上；∫_0^4(√x-x/2)dx=16/3-4=4/3",
+  "topic": "两曲线围成的面积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024A-S1",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "1/3",
+  "expect": 0.3333333333333333,
+  "verify": "lim(lambda x: integ(lambda t: log(1+t*t), 0, x*x)/(x**3*(exp(x**3)-1)), 0)",
+  "verifyKind": "numeric",
+  "note": "分母 e^(x^3)-1∼x^3 化成 x^6；洛必达用变限求导得 ln(1+x^4)·2x/(6x^5)，再用 ln(1+x^4)∼x^4 得 1/3",
+  "topic": "变限积分＋洛必达求极限",
+  "section": [
+   "5-2-ftc",
+   "3-2-lhopital"
+  ]
+ },
+ {
+  "id": "2024A-S2",
+  "page": "final-2024-a",
+  "level": "易",
+  "answer": "$\\frac{1}{2}x^{2}\\ln x-\\frac{1}{4}x^{2}+C$",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 0.5*x*x*log(x)-0.25*x*x, 0.7) - 0.7*log(0.7)) < 1e-6 and abs(d1(lambda x: 0.5*x*x*log(x)-0.25*x*x, 2.0) - 2.0*log(2.0)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "取 u=ln x、dv=x dx，分部得 (x^2/2)ln x-∫(x/2)dx=½x²ln x-¼x²+C（verify 验其导数回到 x ln x）",
+  "topic": "分部积分求不定积分",
+  "section": [
+   "4-3-parts"
+  ]
+ },
+ {
+  "id": "2024A-S3",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "1",
+  "expect": 1,
+  "verify": "integ(lambda x: 1/(sqrt(1-x*x))**3, 0, sqrt(2)/2)",
+  "verifyKind": "numeric",
+  "note": "令 x=sin t，换限 t∈[0,π/4]，被积式化成 ∫sec²t dt=[tan t] 得 1",
+  "topic": "三角代换求定积分",
+  "section": [
+   "5-3-substitution",
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2024A-S4",
+  "page": "final-2024-a",
+  "level": "中",
+  "answer": "$\\frac{9\\pi}{8}$",
+  "expect": 3.5342917352885173,
+  "verify": "pi*integ(lambda x: exp(2*x)-exp(-2*x), 0, log(2))",
+  "verifyKind": "numeric",
+  "note": "交点是 x=0，垫圈 V=π∫_0^{ln2}(e^{2x}-e^{-2x})dx=(π/2)[e^{2x}+e^{-2x}]_0^{ln2}=9π/8",
+  "topic": "旋转体体积（两曲线）",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024A-S5",
+  "page": "final-2024-a",
+  "level": "难",
+  "answer": "$f''(x)=e^{x}-1$；当 $0\\le x\\le1$ 时 $f(x)\\le0$",
+  "expect": 1,
+  "verify": "float(bool(abs(d2(lambda x: exp(x)-x*x/2+(1.5-e)*x-1, 0.1)-(exp(0.1)-1)) < 1e-6 and abs(d2(lambda x: exp(x)-x*x/2+(1.5-e)*x-1, 0.5)-(exp(0.5)-1)) < 1e-6 and abs(exp(0)-0+0-1) < 1e-12 and abs(exp(1)-0.5+(1.5-e)-1) < 1e-12 and max(exp(t)-t*t/2+(1.5-e)*t-1 for t in [0.0,0.1,0.25,0.5,0.75,0.9,1.0]) < 1e-9))",
+  "verifyKind": "manual",
+  "note": "f''=e^x-1≥0 得 f' 增；f'(0)<0<f'(1) 有零点 a，f 先减后增；f(0)=f(1)=0 故 f(x)≤0",
+  "topic": "二阶导数与单调性证不等式",
+  "section": [
+   "2-4-higher",
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024B-F1",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "1",
+  "expect": 1,
+  "verify": "float(bool(d1(lambda x: x+log(x)-2, 0.5) > 0 and d1(lambda x: x+log(x)-2, 3.0) > 0 and (1+log(1)-2) < 0 and (2+log(2)-2) > 0))",
+  "verifyKind": "proxy",
+  "note": "g=x+lnx-2 导数 1+1/x>0 严格递增，故至多一根；g(1)<0<g(2) 由零点定理至少一根",
+  "topic": "方程实根的个数",
+  "section": [
+   "3-4-extrema",
+   "1-7-continuous-props"
+  ]
+ },
+ {
+  "id": "2024B-F2",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "-4",
+  "expect": -4,
+  "verify": "min([x**3-3*x**2 for x in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]])",
+  "verifyKind": "numeric",
+  "note": "f'=3x(x-2) 驻点 x=0,2；比较 f(0)=0、f(2)=-4、f(3)=0，最小 -4",
+  "topic": "闭区间上的最小值",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024B-F3",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "(1,2)",
+  "expect": 1,
+  "verify": "solve(lambda x: d2(lambda t: t**3-3*t**2+6*t-2, x), -5, 5)",
+  "verifyKind": "proxy",
+  "note": "f''=6x-6=0 得 x=1 且两侧变号，故为拐点；纵坐标 f(1)=2（expect 是横坐标）",
+  "topic": "拐点坐标",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2024B-F4",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "x=0",
+  "expect": 0,
+  "verify": "1/lim(lambda x: exp(-1/x), 0.0, 'left')",
+  "verifyKind": "proxy",
+  "note": "x→0- 时 e^(-1/x)→+∞，倒数→0 说明极限无穷、铅直渐近线在 x=0；另 y=1 是水平渐近线",
+  "topic": "铅直渐近线",
+  "section": [
+   "3-5-concavity",
+   "1-3-function-limit"
+  ]
+ },
+ {
+  "id": "2024B-F5",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "-F(cos x)+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: -(cos(x))**2, 0.7) - 2*cos(0.7)*sin(0.7)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "令 u=cos x，du=-sin x dx，故结果为 -F(cos x)+C",
+  "topic": "凑微分求不定积分",
+  "section": [
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2024B-F6",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "0",
+  "expect": 0,
+  "verify": "d1(lambda x: integ(lambda t: sin(t)/t, 1, exp(x)), log(pi))",
+  "verifyKind": "numeric",
+  "tol": 0.00001,
+  "note": "Φ'(x)=(sin e^x/e^x)·e^x=sin(e^x)；x=lnπ 时 e^x=π，sinπ=0",
+  "topic": "变上限积分求导",
+  "section": [
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024B-F7",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "π",
+  "expect": 3.141592653589793,
+  "verify": "integ(lambda x: sqrt(max(0.0, 2-x**2)), -sqrt(2), sqrt(2))",
+  "verifyKind": "numeric",
+  "tol": 0.0001,
+  "note": "y=√(2-x^2) 是半径 √2 的上半圆，面积 (1/2)π·2=π",
+  "topic": "定积分的几何意义",
+  "section": [
+   "5-1-concept",
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024B-F8",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "2sec x+3arctan x+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 2/cos(x)+3*atan(x), 0.5) - (2*sin(0.5)/(cos(0.5)**2) + 3/(1+0.5**2))) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "(sec x)'=sec x tan x，(arctan x)'=1/(1+x^2)，各乘 2、3 并加 C",
+  "topic": "不定积分的基本公式",
+  "section": [
+   "4-1-antiderivative"
+  ]
+ },
+ {
+  "id": "2024B-F9",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "1",
+  "expect": 1,
+  "verify": "integ(lambda x: abs(x+1), -2, 0)",
+  "verifyKind": "numeric",
+  "note": "以 x=-1 分段：两段各得 1/2，合计 1（也可看成两个底 1 高 1 的三角形）",
+  "topic": "带绝对值的定积分",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024B-F10",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "π",
+  "expect": 3.141592653589793,
+  "verify": "integ(lambda x: x*sin(x), 0, pi)",
+  "verifyKind": "numeric",
+  "note": "分部积分得原函数 -xcos x+sin x，代入 π 与 0 得 π-0=π",
+  "topic": "分部积分求定积分",
+  "section": [
+   "4-3-parts",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024B-C1",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(exp(-1)-exp(1)) > 1e-6 and abs((1-1.0)-(1-1.0)) < 1e-12 and abs((abs(sin(1e-4))/1e-4) - (abs(sin(-1e-4))/(-1e-4))) > 1.5))",
+  "verifyKind": "manual",
+  "note": "B：e^x 连续可导但两端不等；A 满足罗尔；C 在 0 不可导；D 在 0 无定义",
+  "topic": "拉格朗日与罗尔定理的条件",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2024B-C2",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs((exp(-2*0.01) - (1 - 2*0.01 + 2*0.01**2))/0.01**2) < 0.05))",
+  "verifyKind": "proxy",
+  "note": "把 u=-2x 代入 e^u=1+u+u^2/2+o(u^2)，得 1-2x+2x^2+o(x^2)",
+  "topic": "麦克劳林公式（佩亚诺余项）",
+  "section": [
+   "3-3-taylor"
+  ]
+ },
+ {
+  "id": "2024B-C3",
+  "page": "final-2024-b",
+  "level": "难",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x**3, 0.001)) < 1e-4 and d1(lambda x: x**3, -0.1) > 0 and d1(lambda x: x**3, 0.1) > 0 and d2(lambda x: x**4, -0.5) > 0 and d2(lambda x: x**4, 0.5) > 0))",
+  "verifyKind": "manual",
+  "note": "A 反例 x^3（f'(0)=0 非极值）；B 反例 x^4；C 反例 x^4 极值但 f''(0)=0；D 正确",
+  "topic": "极值与拐点的判别",
+  "section": [
+   "3-4-extrema",
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2024B-C4",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(d1(lambda x: x**3-6*x**2+9*x+2, 0.5) > 0 and d1(lambda x: x**3-6*x**2+9*x+2, 1.5) < 0 and d1(lambda x: x**3-6*x**2+9*x+2, 2.5) < 0 and d1(lambda x: x**3-6*x**2+9*x+2, 4.0) > 0 and abs(d1(lambda x: x**3-6*x**2+9*x+2, 1.0)) < 1e-6 and abs(d1(lambda x: x**3-6*x**2+9*x+2, 3.0)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "f'=3(x-1)(x-3)，f'<0 当且仅当 1<x<3，故递减区间 [1,3]",
+  "topic": "单调递减区间",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2024B-C5",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(d2(lambda x: 0.5*x**2+log(x), 0.5) < 0 and d2(lambda x: 0.5*x**2+log(x), 2.0) > 0 and abs(d2(lambda x: 0.5*x**2+log(x), 1.0)) < 1e-3))",
+  "verifyKind": "proxy",
+  "note": "定义域 x>0；f''=1-1/x^2>0 当且仅当 x>1，故凹区间 [1,+∞)",
+  "topic": "曲线的凹区间",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2024B-C6",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 0.5*x**2+1.0, 0.5) - 0.5) < 1e-6 and abs(d1(lambda x: 0.5*x**2, 0.5) - 0.5) < 1e-6))",
+  "verifyKind": "manual",
+  "note": "A 求导不该有+C；B 微分漏 dx；C 不定积分缺+C；D ∫dF(x)=F(x)+C 正确",
+  "topic": "微分与不定积分的关系",
+  "section": [
+   "4-1-antiderivative",
+   "2-8-differential"
+  ]
+ },
+ {
+  "id": "2024B-C7",
+  "page": "final-2024-b",
+  "level": "难",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(integ(lambda x: 1+x, 0, 1) >= 1 and integ(lambda x: 1+x, 0, 1) <= 2 and integ(lambda x: 1+x, 0, 0) < 1+0))",
+  "verifyKind": "proxy",
+  "note": "由 1≤f≤2 得 A、B；连续得 C（积分中值定理）；D 取 x=0 时 0≥1 不成立",
+  "topic": "定积分性质与积分中值定理",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024B-C8",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(integ(lambda x: cos(2*x), 0, 2*pi)/(2*pi)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "平均值=(1/2π)∫_0^2π cos2x dx=(1/2π)·0=0（两个整周期正负抵消）",
+  "topic": "定积分求平均值",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2024B-C9",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(integ(lambda x: sin(x)/(2+cos(x)), 0, pi/2) - integ(lambda t: 1/t, 2, 3)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "t=2+cos x，sin x dx=-dt；x:0→π/2 对应 t:3→2，故 I=∫_2^3 dt/t",
+  "topic": "定积分换元（换上下限）",
+  "section": [
+   "5-3-substitution"
+  ]
+ },
+ {
+  "id": "2024B-C10",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(integ(lambda x: sqrt(x) - x, 0, 1) - 1/6) < 1e-4))",
+  "verifyKind": "proxy",
+  "note": "交点 x=0,1，√x 在上；S=∫_0^1(√x-x)dx=2/3-1/2=1/6",
+  "topic": "两曲线围成的面积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024B-S1",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "3",
+  "expect": 3,
+  "verify": "lim(lambda x: integ(lambda t: (1+t*t)**9 - 1, 0, x*x)/(x**3*log(1+x**3)), 0)",
+  "verifyKind": "numeric",
+  "tol": 0.00001,
+  "note": "分母 ~ x^6；洛必达后分子导数 2x[(1+x^4)^9-1] ~ 18x^5，与 6x^5 之比为 3",
+  "topic": "变限积分与洛必达求极限",
+  "section": [
+   "3-2-lhopital",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2024B-S2",
+  "page": "final-2024-b",
+  "level": "易",
+  "answer": "-(x+1)e^{-x}+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: -(x+1)*exp(-x), 0.7) - 0.7*exp(-0.7)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "取 u=x、dv=e^{-x}dx 分部：-xe^{-x}+∫e^{-x}dx=-xe^{-x}-e^{-x}+C",
+  "topic": "分部积分求不定积分",
+  "section": [
+   "4-3-parts"
+  ]
+ },
+ {
+  "id": "2024B-S3",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "2(1-ln(3/2))",
+  "expect": 1.1890697837836712,
+  "verify": "integ(lambda x: 1/(1+sqrt(x)), 1, 4)",
+  "verifyKind": "numeric",
+  "note": "令 t=√x 并换限 1→1、4→2，得 2∫_1^2(1-1/(1+t))dt=2(1-ln(3/2))",
+  "topic": "定积分根式换元",
+  "section": [
+   "5-3-substitution",
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2024B-S4",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "19π/3-3π/ln4",
+  "expect": 13.098213259994566,
+  "verify": "pi*integ(lambda x: (x+2)**2 - 4**x, 0, 1)",
+  "verifyKind": "numeric",
+  "note": "上边 y=x+2、下边 y=2^x，区间由 y 轴与 x=1 给出；V=π∫_0^1[(x+2)^2-4^x]dx",
+  "topic": "旋转体体积（绕x轴）",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2024B-S5",
+  "page": "final-2024-b",
+  "level": "中",
+  "answer": "F(x)在[1,+∞)上单调递减；f(x)<1+π/4",
+  "expect": 1,
+  "verify": "float(bool(max(1/(x*x + y*y) - 1/(x*x + 1) for x, y in [(1.0, 1.0), (2.0, 1.2), (5.0, 1.01), (10.0, 3.0)]) <= 0 and abs((1 - atan(1)) - (1 - pi/4)) < 1e-12))",
+  "verifyKind": "manual",
+  "note": "f'>0 得 f≥1，故 F'=(1-f^2)/正数≤0，F 递减；再用 arctan x<π/2",
+  "topic": "单调性证不等式",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2025A-F1",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "3",
+  "expect": 3,
+  "verify": "(d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 1.2) * d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 1.8) < 0) + (d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 2.2) * d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 2.8) < 0) + (d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 3.2) * d1(lambda x: (x-1)*(x-2)*(x-3)*(x-4), 3.8) < 0)",
+  "verifyKind": "numeric",
+  "note": "罗尔定理在 (1,2)(2,3)(3,4) 各给一个根，至少 3 个；f' 是三次多项式至多 3 个",
+  "topic": "罗尔定理：导函数实根个数",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2025A-F2",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "-1",
+  "expect": -1,
+  "verify": "min([(t-1)**2-1 for t in [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.25, 3.0, 4.0]])",
+  "verifyKind": "numeric",
+  "note": "f=(x^2-1)^2-1，平方非负，故最小 -1，在 x=±1 取到（t=x^2 在 [0,4] 上取到 1）",
+  "topic": "闭区间上的最小值",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2025A-F3",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "(1,-1)",
+  "expect": 1,
+  "verify": "solve(lambda x: d2(lambda t: t**3-3*t**2+2*t-1, x), -5, 5)",
+  "verifyKind": "proxy",
+  "note": "f''=6x-6 得候选 x=1，两侧变号故为拐点；纵坐标 f(1)=-1（expect 是横坐标）",
+  "topic": "拐点坐标",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025A-F4",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "1",
+  "expect": 1,
+  "verify": "float(bool(d1(lambda x: x*exp(-x), 0.5) > 0 and d1(lambda x: x*exp(-x), 1.5) < 0 and abs(d1(lambda x: x*exp(-x), 1.0)) < 1e-5))",
+  "verifyKind": "numeric",
+  "note": "f'=(1-x)e^(-x)，符号由 1-x 决定；区间写成 (-∞,1]，横线上填 1",
+  "topic": "单调递增区间",
+  "section": [
+   "3-4-extrema",
+   "2-3-rules"
+  ]
+ },
+ {
+  "id": "2025A-F5",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "4",
+  "expect": 4,
+  "verify": "integ(lambda x: (3-2*x**2)-x**2, -1, 1)",
+  "verifyKind": "numeric",
+  "note": "交点 x=±1，3-2x^2 在上；∫(3-3x^2)=4",
+  "topic": "两曲线围成的面积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2025A-F6",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "2",
+  "expect": 2,
+  "verify": "d1(lambda x: integ(lambda t: sin(pi*t/2)/t, 1, x*x), 1.0)",
+  "verifyKind": "numeric",
+  "note": "变上限积分求导要乘上限的导数 2x：Φ'(x)=2sin(πx^2/2)/x，x=1 得 2",
+  "topic": "变上限积分求导",
+  "section": [
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025A-F7",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "2π",
+  "expect": 6.283185307179586,
+  "verify": "integ(lambda x: x*cos(x)/(4+x*x), -2, 2) + integ(lambda u: 4*cos(u)**2, -pi/2, pi/2)",
+  "verifyKind": "numeric",
+  "note": "第一项是奇函数在对称区间上积分为 0；第二项是半径 2 的上半圆，面积 2π",
+  "topic": "奇偶性与半圆面积",
+  "section": [
+   "5-1-concept",
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2025A-F8",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "2",
+  "expect": 2,
+  "verify": "integ(lambda x: x**3, 0, 2)/2",
+  "verifyKind": "numeric",
+  "note": "平均值=1/(b-a)∫f，即 (1/2)∫_0^2 x^3 dx = (1/2)·4 = 2",
+  "topic": "定积分求平均值",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2025A-F9",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "2",
+  "expect": 2,
+  "verify": "integ(lambda x: cos(x), 0, pi/2) + integ(lambda x: -cos(x), pi/2, pi)",
+  "verifyKind": "numeric",
+  "note": "按 cos x 的正负在 π/2 分段去绝对值，两段各得 1，合计 2",
+  "topic": "带绝对值的定积分",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025A-F10",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "1",
+  "expect": 1,
+  "verify": "integ(lambda x: log(x), 1, e)",
+  "verifyKind": "numeric",
+  "note": "分部积分得原函数 xlnx-x，代入得 (e-e)-(0-1)=1",
+  "topic": "分部积分求定积分",
+  "section": [
+   "4-3-parts",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025A-C1",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x*x, 0.0)) < 1e-9))",
+  "verifyKind": "manual",
+  "note": "罗尔三条条件=①连续、②(a,b)内可导、⑤f(a)=f(b)，即 ①②⑤；③要求端点可导、④多加了 =0",
+  "topic": "罗尔定理的条件",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2025A-C2",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(abs((sin(0.01) - 0.01) / 0.01**3 + 1/6) < 1e-3))",
+  "verifyKind": "proxy",
+  "note": "sin(x^2)=x^2-x^6/6+o(x^6)：把 u=x^2 代入 sin u=u-u^3/6+o(u^3) 即可",
+  "topic": "泰勒公式（佩亚诺余项）",
+  "section": [
+   "3-3-taylor"
+  ]
+ },
+ {
+  "id": "2025A-C3",
+  "page": "final-2025-a",
+  "level": "难",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x*x, 0.0)) < 1e-9 and abs(d2(lambda x: x**3, 0.0)) < 1e-9))",
+  "verifyKind": "manual",
+  "note": "③④正确（f 可导故极值点处 f'=0；拐点且 f'' 存在则 f''=0），共 2 个选 B",
+  "topic": "极值与拐点的必要条件",
+  "section": [
+   "3-4-extrema",
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025A-C4",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(d2(lambda x: atan(x), 1.0) < 0 and d2(lambda x: atan(x), -1.0) > 0 and abs(d2(lambda x: atan(x), 0.0)) < 1e-9))",
+  "verifyKind": "proxy",
+  "note": "f''=-2x/(1+x^2)^2，x>0 时 f''<0 即凸（同济口径：f''<0 为凸），凸区间 [0,+∞)",
+  "topic": "曲线的凸区间",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025A-C5",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(lim(lambda x: exp(-1/(x*x)), 'inf') - 1) < 1e-6 and abs(lim(lambda x: exp(-1/(x*x)), 0)) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "x→±∞ 时 y→1（水平渐近线 y=1）；x→0 时 y→0 是有限值，故无铅直渐近线",
+  "topic": "水平与铅直渐近线",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025A-C6",
+  "page": "final-2025-a",
+  "level": "难",
+  "answer": "C",
+  "expect": 1,
+  "verify": "float(bool(abs(lim(lambda x: tan(x)/tan(3*x), pi/2) - 3) < 1e-3))",
+  "verifyKind": "proxy",
+  "note": "只有 C 每步都是 0/0 或 ∞/∞ 型且导数之比极限存在（值 3）；A 导数之比无极限，B 第二次非 0/0，D 需 f' 连续",
+  "topic": "洛必达法则的适用条件",
+  "section": [
+   "3-2-lhopital"
+  ]
+ },
+ {
+  "id": "2025A-C7",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 1/cos(x) + 3*atan(x), 0.5) - (sin(0.5)/cos(0.5)**2 + 3/(1+0.5**2))) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "(sec x)'=sec x tan x，(arctan x)'=1/(1+x^2)，故原函数 sec x+3arctan x+C",
+  "topic": "不定积分的基本公式",
+  "section": [
+   "4-1-antiderivative"
+  ]
+ },
+ {
+  "id": "2025A-C8",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: -0.5*cos(2*x)**2, 0.3) - 2*cos(0.6)*sin(0.6)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "令 u=cos2x，du=-2sin2x dx，故 sin2x dx=-du/2，结果 -(1/2)F(cos2x)+C",
+  "topic": "凑微分求不定积分",
+  "section": [
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025A-C9",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 2*(sqrt(x) - log(1+sqrt(x))), 1.0) - 1/(1+sqrt(1.0))) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "令 t=√x，dx=2t dt，∫2t/(1+t)dt=2(t-ln(1+t))+C，换回 x 得 A",
+  "topic": "根式换元与分离常数",
+  "section": [
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025A-C10",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(integ(lambda x: x, 1, -1) > integ(lambda x: abs(x), 1, -1)))",
+  "verifyKind": "proxy",
+  "note": "B 缺 a<b 的前提：a>b 时不等号反向；反例 f=x、a=1、b=-1 得 0 ≤ -1 不成立",
+  "topic": "定积分的性质与哑变量",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2025A-S1",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "-1/6",
+  "expect": -0.16666666666666666,
+  "verify": "lim(lambda x: (integ(lambda t: exp(-t*t), 0, x) - sin(x))/x**3, 0)",
+  "verifyKind": "numeric",
+  "note": "0/0 型两次洛必达：变限积分求导得 e^(-x^2)，最后 (1/6)(-2+1)=-1/6",
+  "topic": "变限积分与洛必达求极限",
+  "section": [
+   "3-2-lhopital",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025A-S2",
+  "page": "final-2025-a",
+  "level": "易",
+  "answer": "(1/2)xe^(2x)-(1/4)e^(2x)+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 0.5*x*exp(2*x) - 0.25*exp(2*x), 0.7) - 0.7*exp(1.4)) < 1e-5 and abs(d1(lambda x: 0.5*x*exp(2*x) - 0.25*exp(2*x), -0.3) - (-0.3)*exp(-0.6)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "u=x, dv=e^(2x)dx：∫xe^(2x)dx=(1/2)xe^(2x)-(1/4)e^(2x)+C（求导验算通过）",
+  "topic": "分部积分求不定积分",
+  "section": [
+   "4-3-parts"
+  ]
+ },
+ {
+  "id": "2025A-S3",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "√2/2",
+  "expect": 0.7071067811865476,
+  "verify": "integ(lambda x: 1/(sqrt(1+x*x))**3, 0, 1)",
+  "verifyKind": "numeric",
+  "note": "令 x=tan t，t∈[0,π/4]，√(1+x²)=sec t，dx=sec²t dt，化为 ∫cos t dt=√2/2",
+  "topic": "三角代换求定积分",
+  "section": [
+   "5-3-substitution",
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025A-S4",
+  "page": "final-2025-a",
+  "level": "中",
+  "answer": "π(π-2)/8",
+  "expect": 0.44830238673872147,
+  "verify": "integ(lambda x: pi*sin(x)**2, 0, pi/4)",
+  "verifyKind": "numeric",
+  "note": "V=π∫_0^(π/4) sin²x dx，降次成 (1-cos2x)/2，得 π[(x/2)-(sin2x)/4]_0^(π/4)=π(π-2)/8",
+  "topic": "绕 x 轴旋转体体积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2025A-S5",
+  "page": "final-2025-a",
+  "level": "难",
+  "answer": "证明题（见解析）",
+  "expect": 1,
+  "verify": "float(bool(min(log(1+x) - 0.5*x for x in [0.01,0.1,0.25,0.5,0.75,0.9,0.99]) > 0 and d1(lambda x: 0.5*x - log(1+x), 0.5) < 0 and integ(lambda x: log(1+x)/(1+cos(x)), 0, 1) > 1/8 and integ(lambda x: log(1+x)/(1+cos(x)), 0, 1) < 1/2 and integ(lambda x: x*log(1+x)/(1+cos(x)), 0, 1) > 1/12 and integ(lambda x: x*log(1+x)/(1+cos(x)), 0, 1) < 1/3))",
+  "verifyKind": "manual",
+  "note": "(1) f=x/2-ln(1+x)，f'=(x-1)/(2(1+x))<0 故 f 递减，f(x)<f(0)=0；(2) 用 x/2<ln(1+x)<x 与 1/2≤1/(1+cos x)≤1 逐点放缩后积分，两头是 1/(4n) 与 1/n",
+  "topic": "导数证不等式与积分估值",
+  "section": [
+   "3-4-extrema",
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2025B-F1",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "4",
+  "expect": 4,
+  "verify": "(lambda g: (g[0]*g[1]<0)+(g[1]*g[2]<0)+(g[2]*g[3]<0)+(g[3]*g[4]<0))([d1(lambda x: x*(x-1)*(x-2)*(x-3)*(x-4), t) for t in [0.0,1.0,2.0,3.0,4.0]])",
+  "verifyKind": "numeric",
+  "note": "f 的根是 0,1,2,3,4，罗尔在四段各给一个根；f' 是四次多项式，至多 4 个实根",
+  "topic": "罗尔定理：导函数实根个数",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2025B-F2",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "2",
+  "expect": 2,
+  "verify": "max([t**3-3*t for t in [-2.0,-1.0,0.0,1.0,2.0]])",
+  "verifyKind": "numeric",
+  "note": "f'=3(x-1)(x+1)，驻点 ±1；与端点一起比大小，f(-1)=f(2)=2 最大",
+  "topic": "闭区间上的最大值",
+  "section": [
+   "3-4-extrema"
+  ]
+ },
+ {
+  "id": "2025B-F3",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "(-1,-3)",
+  "expect": -1,
+  "verify": "solve(lambda x: d2(lambda t: t**3+3*t**2+3*t-2, x), -5, 5)",
+  "verifyKind": "proxy",
+  "note": "f''=6x+6 得候选 x=-1，两侧变号故为拐点；纵坐标 f(-1)=-3（expect 是横坐标）",
+  "topic": "拐点坐标",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025B-F4",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "0",
+  "expect": 0,
+  "verify": "solve(lambda x: d1(lambda t: t+exp(-t), x), -2, 2)",
+  "verifyKind": "numeric",
+  "note": "f'=1-e^(-x)，f'<0 即 e^(-x)>1 即 x<0；横线上填区间右端点 0",
+  "topic": "单调递减区间",
+  "section": [
+   "3-4-extrema",
+   "2-3-rules"
+  ]
+ },
+ {
+  "id": "2025B-F5",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "4/3",
+  "expect": 1.3333333333333333,
+  "verify": "integ(lambda x: (2-x**2)-x**2, 0, 1)",
+  "verifyKind": "numeric",
+  "note": "交点 x=±1；第一象限与 y 轴封口的一块是 [0,1]，2-x^2 在上，∫(2-2x^2)=4/3",
+  "topic": "两曲线围成的面积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2025B-F6",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "9/e",
+  "expect": 3.310914970542981,
+  "verify": "d1(lambda x: integ(lambda t: log(t)/t, 1, x**3), e)",
+  "verifyKind": "numeric",
+  "note": "变上限求导要乘上限导数 3x^2：Φ'(x)=9lnx/x，代入 x=e 得 9/e",
+  "topic": "变上限积分求导",
+  "section": [
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025B-F7",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "2",
+  "expect": 2,
+  "verify": "integ(lambda x: x*x*sin(x)/sqrt(4-x*x), -1, 1) + integ(lambda x: 3*x*x, -1, 1)",
+  "verifyKind": "numeric",
+  "note": "x^2sinx/√(4-x^2) 是奇函数在对称区间上积分为 0；∫_{-1}^{1}3x^2 dx = 2",
+  "topic": "奇偶性与对称区间积分",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025B-F8",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "π/4",
+  "expect": 0.7853981633974483,
+  "verify": "integ(lambda u: cos(u)**2, -pi/2, pi/2)/2",
+  "verifyKind": "numeric",
+  "note": "平均值=(1/2)∫√(1-x^2)dx，积分是半径 1 的上半圆面积 π/2，故得 π/4",
+  "topic": "定积分求平均值",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2025B-F9",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "4",
+  "expect": 4,
+  "verify": "integ(lambda x: -sin(x), -pi, 0) + integ(lambda x: sin(x), 0, pi)",
+  "verifyKind": "numeric",
+  "note": "按 sinx 的正负在 0 处分段去绝对值，两段各得 2，合计 4",
+  "topic": "带绝对值的定积分",
+  "section": [
+   "5-1-concept",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025B-F10",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "π",
+  "expect": 3.141592653589793,
+  "verify": "integ(lambda x: x*sin(x), 0, pi)",
+  "verifyKind": "numeric",
+  "note": "分部积分得原函数 -xcosx+sinx，代入 0 到 π 得 π",
+  "topic": "分部积分求定积分",
+  "section": [
+   "4-3-parts",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025B-C1",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x*x, 1.0) - (4-0)/(2-0)) < 1e-6))",
+  "verifyKind": "manual",
+  "note": "拉格朗日条件=①闭区间连续、②开区间可导；③多要端点可导，④⑤是罗尔的条件",
+  "topic": "拉格朗日中值定理的条件",
+  "section": [
+   "3-1-mvt"
+  ]
+ },
+ {
+  "id": "2025B-C2",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(cos(0.5**2)-(1-0.5**4/2+0.5**8/24)) < 1e-6 and abs(cos(0.5**2)-(1-0.5**4/2+0.5**6/24)) > 1e-5))",
+  "verifyKind": "proxy",
+  "note": "cos u=1-u^2/2+u^4/24+o(u^4)，代 u=x^2 得 1-x^4/2+x^8/24+o(x^8)",
+  "topic": "泰勒公式（佩亚诺余项）",
+  "section": [
+   "3-3-taylor"
+  ]
+ },
+ {
+  "id": "2025B-C3",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "D",
+  "expect": 1,
+  "verify": "float(bool(d1(lambda x: x**3, 0.0) < 1e-9 and d2(lambda x: x**3, 0.0) < 1e-9 and d1(lambda x: x**3, -0.2) > 0 and d1(lambda x: x**3, 0.2) > 0 and d2(lambda x: x**4, 0.0) < 1e-9 and d2(lambda x: x**4, -0.2) > 0 and d2(lambda x: x**4, 0.2) > 0))",
+  "verifyKind": "manual",
+  "note": "两个都不一定：x^3 在 0 处 f'=f''=0 但不是极值点；x^4 处同理不是拐点",
+  "topic": "极值与拐点的必要条件",
+  "section": [
+   "3-4-extrema",
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025B-C4",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(d2(lambda x: x**2*(2*log(x)-1), 0.1) < 0 and d2(lambda x: x**2*(2*log(x)-1), 1.0) > 0 and abs(d2(lambda x: x**2*(2*log(x)-1), exp(-1))) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "f''=4lnx+4，f''<0 即 0<x<e^(-1)，按同济口径 f''<0 为凸，凸区间 (0,e^-1]",
+  "topic": "曲线的凸区间",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025B-C5",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(lim(lambda x: atan(x), 'inf') - pi/2) < 1e-6 and abs(lim(lambda x: atan(x), '-inf') + pi/2) < 1e-6 and abs(lim(lambda x: atan(x), 0)) < 1e-9))",
+  "verifyKind": "proxy",
+  "note": "arctanx 在 ±∞ 分别趋于 ±π/2，两条水平渐近线；处处连续，无铅直渐近线",
+  "topic": "水平与铅直渐近线",
+  "section": [
+   "3-5-concavity"
+  ]
+ },
+ {
+  "id": "2025B-C6",
+  "page": "final-2025-b",
+  "level": "难",
+  "answer": "B",
+  "expect": 1,
+  "verify": "float(bool(abs(lim(lambda x: (exp(x)-1-log(1+x))/x**2, 0) - 1) < 1e-6 and abs(lim(lambda x: cos(3*x)/cos(2*x), 0) - 1) < 1e-6))",
+  "verifyKind": "proxy",
+  "note": "B 两次都是 0/0 且导数之比极限存在（=1）；A 导数之比无极限，C 非未定式，D 第二次已非 0/0",
+  "topic": "洛必达法则的适用条件",
+  "section": [
+   "3-2-lhopital"
+  ]
+ },
+ {
+  "id": "2025B-C7",
+  "page": "final-2025-b",
+  "level": "易",
+  "answer": "C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: tan(x)+2*asin(x), 0.5) - (1/cos(0.5)**2 + 2/sqrt(1-0.5**2))) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "(tanx)'=sec^2x，(arcsinx)'=1/√(1-x^2)，故原函数 tanx+2arcsinx+C",
+  "topic": "不定积分的基本公式",
+  "section": [
+   "4-1-antiderivative"
+  ]
+ },
+ {
+  "id": "2025B-C8",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: exp(9*x)/9, 0.2) - exp(9*0.2)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "令 u=e^(3x)，du=3e^(3x)dx，故 e^(3x)dx=du/3，结果 (1/3)F(e^(3x))+C",
+  "topic": "凑微分求不定积分",
+  "section": [
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025B-C9",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "A",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: 3*log(1+x**(1/3)), 8.0) - 1/(8**(2/3)+8.0)) < 1e-5))",
+  "verifyKind": "proxy",
+  "note": "令 t=∛x，x=t^3，dx=3t^2dt，∫3t^2/(t^2+t^3)dt=3ln(1+t)+C，换回 x 得 A",
+  "topic": "根式换元求不定积分",
+  "section": [
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025B-C10",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "C",
+  "expect": 1,
+  "verify": "float(bool(integ(lambda x: abs(x), 1, -1) < 0 and abs(integ(lambda x: x, 1, -1)) > integ(lambda x: abs(x), 1, -1) and integ(lambda x: -1, 0, 1) < integ(lambda x: abs(-1), 0, 1)))",
+  "verifyKind": "proxy",
+  "note": "C 恒成立；A 缺 a<b 前提（a>b 时右边为负），B 方向反了，D 缺绝对值",
+  "topic": "定积分的性质与不等式",
+  "section": [
+   "5-1-concept"
+  ]
+ },
+ {
+  "id": "2025B-S1",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "1/4",
+  "expect": 0.25,
+  "verify": "lim(lambda x: (integ(lambda t: log(1+exp(t)), 0, x) - x*log(2))/(x*x), 0)",
+  "verifyKind": "numeric",
+  "note": "两次 0/0 型洛必达：变上限积分求导得 ln(1+e^x)-ln2，再求导得 e^x/(1+e^x)，代入 (1/2)/2=1/4",
+  "topic": "变上限积分与洛必达",
+  "section": [
+   "3-2-lhopital",
+   "5-2-ftc"
+  ]
+ },
+ {
+  "id": "2025B-S2",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "xln(1+x²)−2(x−arctan x)+C",
+  "expect": 1,
+  "verify": "float(bool(abs(d1(lambda x: x*log(1+x*x) - 2*(x - atan(x)), 0.7) - log(1+0.7**2)) < 1e-3))",
+  "verifyKind": "proxy",
+  "note": "分部积分取 u=ln(1+x^2)、dv=dx，再分离常数 x^2/(1+x^2)=1-1/(1+x^2)；求导验算回到 ln(1+x^2)",
+  "topic": "分部积分求不定积分",
+  "section": [
+   "4-3-parts",
+   "4-1-antiderivative"
+  ]
+ },
+ {
+  "id": "2025B-S3",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "√3/3",
+  "expect": 0.5773502691896258,
+  "verify": "integ(lambda x: (1-x*x)**(-1.5), 0, 0.5)",
+  "verifyKind": "numeric",
+  "note": "令 x=sin t 换限为 0→π/6，被积式化成 sec^2 t，原函数 tan t，得 tan(π/6)=√3/3",
+  "topic": "三角代换求定积分",
+  "section": [
+   "5-3-substitution",
+   "4-2-substitution"
+  ]
+ },
+ {
+  "id": "2025B-S4",
+  "page": "final-2025-b",
+  "level": "中",
+  "answer": "π/2",
+  "expect": 1.5707963267948966,
+  "verify": "pi*integ(lambda x: cos(x)**2 - sin(x)**2, 0, pi/4)",
+  "verifyKind": "numeric",
+  "note": "交点 x=π/4，[0,π/4] 上 cos x 在上；V=π∫(cos²x−sin²x)dx=π∫cos2x dx=π/2",
+  "topic": "绕 x 轴的旋转体体积",
+  "section": [
+   "5-4-applications"
+  ]
+ },
+ {
+  "id": "2025B-S5",
+  "page": "final-2025-b",
+  "level": "难",
+  "answer": "π/8·ln2",
+  "expect": 0.27219826128773994,
+  "verify": "integ(lambda x: log(1+x)/(1+x*x), 0, 1)",
+  "verifyKind": "numeric",
+  "note": "换元 t=a−x 得区间再现；x=tan t 化为 ∫_0^{π/4}ln(1+tan t)dt；再自映射得 2I=(π/4)ln2，I=(π/8)ln2",
+  "topic": "区间再现公式与定积分计算",
+  "section": [
+   "5-3-substitution",
+   "5-2-ftc"
+  ]
+ }
+]

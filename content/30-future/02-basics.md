@@ -39,6 +39,8 @@ $\ln x$ 读"$x$ 的自然对数"，意思是"$e$ 的几次方等于 $x$"。所�
 
 $$\ln 1=0,\qquad \ln e=1,\qquad e^{\ln x}=x\ (x>0),\qquad \ln(e^{x})=x$$
 
+**定义域与"真数"**：$\ln x$ 括号里那个数叫**真数**，它必须**大于 $0$**——因为 $e$ 的任何次方都大于 $0$（$e^{t}>0$ 对所有实数 $t$ 成立，见上面"指数"小节与 9.4 的图像直觉），没有哪个指数能让 $e^{t}$ 等于 $0$ 或负数。所以 $\ln x$ 的定义域是 $(0,+\infty)$。做题时看见 $\ln(\cdots)$，第一件事就是让括号里那个式子 $>0$；真题里 $\ln x$ 定义域、$\ln(x^{2}+1)$ 恒有意义这类题考的都是这一条。
+
 **运算律**（这一组必须会，第三章第四章天天用）：
 
 $$\ln(ab)=\ln a+\ln b,\qquad \ln\frac{a}{b}=\ln a-\ln b,\qquad \ln(a^{b})=b\ln a$$
@@ -105,6 +107,38 @@ $$\cos\frac{2\pi}{3}=\cos\left(\pi-\frac{\pi}{3}\right)=-\cos\frac{\pi}{3}=-\fra
 
 $$\sin\frac{2\pi}{3}=\sin\left(\pi-\frac{\pi}{3}\right)=\sin\frac{\pi}{3}=\frac{\sqrt3}{2}$$
 
+**两角和与差的正弦、余弦。** 这两条是高中三角的加法定理（证明要用单位圆上两点的距离公式，属于高中内容，这里当已知公式用）：
+
+$$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B,\qquad \cos(A\pm B)=\cos A\cos B\mp\sin A\sin B .$$
+
+记法：$\sin$ 展开**同号**（$A-B$ 里减号，展开也减号），$\cos$ 展开**反号**（$A-B$ 里减号，展开是加号）。代 $A=\frac\pi4$、$B=t$，并注意 $\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}{2}$，得
+
+$$\sin\left(\frac\pi4-t\right)=\frac{\sqrt2}{2}\left(\cos t-\sin t\right),\qquad \cos\left(\frac\pi4-t\right)=\frac{\sqrt2}{2}\left(\cos t+\sin t\right).$$
+
+**奇偶性、单调性、周期（画图、判断时直接用）。** 还是看单位圆上那个交点 $(\cos\theta,\sin\theta)$：
+
+- **奇偶性**：角 $-\theta$ 与角 $\theta$ 的终边关于 $x$ 轴对称，所以交点横坐标不变、纵坐标反号：$\cos(-\theta)=\cos\theta$（$\cos$ 是偶函数），$\sin(-\theta)=-\sin\theta$（$\sin$ 是奇函数）。
+- **在 $[0,\pi]$ 上的单调性**：$\theta$ 从 $0$ 转到 $\pi$，交点从 $(1,0)$ 沿上半圆走到 $(-1,0)$，横坐标一路变小，所以 $\cos\theta$ 在 $[0,\pi]$ 上从 $1$ **严格递减**到 $-1$；纵坐标先升后降，所以 $\sin\theta$ 在 $[0,\frac\pi2]$ 上**严格递增**、在 $[\frac\pi2,\pi]$ 上**严格递减**。
+- **周期**：转一整圈（$2\pi$）回到原处，所以 $\sin(\theta+2\pi)=\sin\theta$、$\cos(\theta+2\pi)=\cos\theta$，周期是 $2\pi$；于是 $\sin4\pi=\sin0=0$、$\cos2\pi=\cos0=1$。
+
+**象限与 $\sin$、$\cos$ 的符号（去绝对值、判正负时用）。** $\sin$、$\cos$ 的周期是 $2\pi$（见上一段），任意角减去整数个 $2\pi$ 后它们的值不变，所以只需把角化到 $0\le\theta<2\pi$ 里看。这个范围里的角按终边位置分两类：
+
+- **坐标轴上的四个角**：$\theta=0,\frac\pi2,\pi,\frac{3\pi}{2}$，交点依次是 $(1,0)$、$(0,1)$、$(-1,0)$、$(0,-1)$，所以 $\sin0=0$、$\cos0=1$；$\sin\frac\pi2=1$、$\cos\frac\pi2=0$；$\sin\pi=0$、$\cos\pi=-1$；$\sin\frac{3\pi}{2}=-1$、$\cos\frac{3\pi}{2}=0$。这些角不属于任何象限。
+- **其余四个象限**：$x$ 轴、$y$ 轴把平面分成四块，从右上角起逆时针依次叫第一、二、三、四象限。终边落在哪个象限，交点 $(\cos\theta,\sin\theta)$ 就在哪个象限，按坐标的正负读符号：
+
+| 角 $\theta$ 的范围 | 终边位置 | 交点坐标符号 | $\sin\theta$ | $\cos\theta$ |
+| --- | --- | --- | --- | --- |
+| $0<\theta<\frac\pi2$（第一象限） | 右上 | 横正纵正 | $>0$ | $>0$ |
+| $\frac\pi2<\theta<\pi$（第二象限） | 左上 | 横负纵正 | $>0$ | $<0$ |
+| $\pi<\theta<\frac{3\pi}{2}$（第三象限） | 左下 | 横负纵负 | $<0$ | $<0$ |
+| $\frac{3\pi}{2}<\theta<2\pi$（第四象限） | 右下 | 横正纵负 | $<0$ | $>0$ |
+
+记法："一全正、二正弦、三正切、四余弦"——第一象限 $\sin$、$\cos$ 都正；第二象限只有 $\sin$ 正；第三象限只有 $\tan$ 正；第四象限只有 $\cos$ 正（$\tan\theta=\dfrac{\sin\theta}{\cos\theta}$，同号为正、异号为负）。
+
+负角也好读：角 $-\theta$ 与角 $\theta$ 的终边关于 $x$ 轴对称（见上面奇偶性），所以在 $x$ 轴上方还是下方一望即知。例如 $x\in(-\pi,0)$ 时终边在 $x$ 轴下方，纵坐标为负，$\sin x<0$；$x\in(0,\pi)$ 时终边在 $x$ 轴上方，$\sin x>0$。
+
+例如 $\sin\dfrac{3\pi}{2}$：$\dfrac{3\pi}{2}$ 已在 $[0,2\pi)$ 里，直接看上面"坐标轴上的四个角"那一条得 $-1$；用周期与奇函数看也一样：$\sin\dfrac{3\pi}{2}=\sin\left(2\pi-\dfrac{\pi}{2}\right)=\sin\left(-\dfrac{\pi}{2}\right)=-\sin\dfrac{\pi}{2}=-1$。
+
 ### 恒等式
 
 $$\sin^{2}t+\cos^{2}t=1,\qquad 1+\tan^{2}t=\sec^{2}t$$
@@ -140,6 +174,12 @@ $$|\sin t|\le1,\qquad |\cos t|\le1$$
 $$\arcsin 1=\frac{\pi}{2},\quad \arcsin 0=0,\quad \arccos 1=0,\quad \arccos 0=\frac{\pi}{2},\quad \arctan 1=\frac{\pi}{4},\quad \arctan 0=0$$
 
 **奇偶性**：$\arcsin(-x)=-\arcsin x$，$\arctan(-x)=-\arctan x$（都是奇函数）；$\arccos(-x)=\pi-\arccos x$。
+
+**单调性与两头的极限（求渐近线时用）。** $\tan\theta$ 在 $\left(-\frac\pi2,\frac\pi2\right)$ 上随角增大而增大（特殊角表里：$\tan0=0<\tan\frac\pi4=1<\tan\frac\pi3=\sqrt3$，角越靠近 $\frac\pi2$ 值越大，到 $\frac\pi2$ 处不存在），所以它的反函数 $\arctan x$ 也随 $x$ 增大而增大；而且
+
+$$\lim_{x\to+\infty}\arctan x=\frac{\pi}{2},\qquad \lim_{x\to-\infty}\arctan x=-\frac{\pi}{2}.$$
+
+理由（以 $x\to+\infty$ 为例）：对任意比 $\dfrac{\pi}{2}$ 小的角 $M$（$M$ 也在 $\left(-\frac\pi2,\frac\pi2\right)$ 里），$\tan M$ 是一个有限数（比如 $M=\frac\pi4$ 时 $\tan M=1$）；取 $x>\tan M$，由 $\arctan$ 递增得 $\arctan x>\arctan(\tan M)=M$。另一方面 $\arctan x$ 的值域是 $\left(-\frac\pi2,\frac\pi2\right)$，所以 $\arctan x<\frac\pi2$ 恒成立。$\arctan x$ 比任意 $M<\frac\pi2$ 都大、又永远到不了 $\frac\pi2$，所以 $\lim\limits_{x\to+\infty}\arctan x=\frac\pi2$。$x\to-\infty$ 时用 $\arctan$ 是奇函数：$\arctan x=-\arctan(-x)$，而 $-x\to+\infty$，所以极限是 $-\frac\pi2$。
 
 **导数**（[2.3](/s/2-3-rules) 的求导表里也有，3.1 的证明题要用）：
 

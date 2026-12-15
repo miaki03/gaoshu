@@ -63,7 +63,9 @@ concepts: [c-chain-rule, c-product-rule, c-basic-derivatives]
 
 **② 严格说法**：设 $u=u(x)$、$v=v(x)$ 都可导，做商时再要求 $v\neq0$，则
 
-$$(u\pm v)'=u'\pm v',\qquad(uv)'=u'v+uv',\qquad\left(\frac uv\right)'=\frac{u'v-uv'}{v^{2}}.$$
+$$(u\pm v)'=u'\pm v',\qquad(Cu)'=Cu',\qquad(uv)'=u'v+uv',\qquad\left(\frac uv\right)'=\frac{u'v-uv'}{v^{2}}.$$
+
+其中 $(Cu)'=Cu'$ 是"常数倍法则"（$C$ 是常数）：系数可以照抄到导数外面。来历是乘积法则：$(Cu)'=(C)'u+Cu'=0+Cu'$（常数导数为 $0$，见上面的求导表）。后面算 $(-3x^{2})'=-6x$、$(\frac12x^{2})'=x$ 时系数能照抄，依据就是这一条。
 
 乘积的记法是"前导后不导，加前不导后导"；商的分子里减法的顺序不能换，换了整个答案差一个负号。
 
@@ -130,7 +132,9 @@ $$\left[\ln(1+x^{2})\right]'=\frac{1}{1+x^{2}}\cdot2x=\frac{2x}{1+x^{2}}.$$
 
 ### 四则法则
 
-$$(u\pm v)'=u'\pm v',\qquad (uv)'=u'v+uv',\qquad \left(\frac uv\right)'=\frac{u'v-uv'}{v^{2}}$$
+$$(u\pm v)'=u'\pm v',\qquad (Cu)'=Cu',\qquad (uv)'=u'v+uv',\qquad \left(\frac uv\right)'=\frac{u'v-uv'}{v^{2}}$$
+
+**常数倍法则 $(Cu)'=Cu'$**（$C$ 为常数）：求导时系数照抄。它不是新法则，是乘积法则的推论：$(Cu)'=(C)'u+Cu'=0+Cu'$。
 
 乘积法则的记法：**"前导后不导，加前不导后导"**。
 
@@ -204,6 +208,8 @@ $$(\arcsin x)'=\frac{1}{\cos y}=\frac{1}{\sqrt{1-\sin^2 y}}=\frac{1}{\sqrt{1-x^2
 | $\operatorname{arccot}x$ | $-\dfrac{1}{1+x^2}$ | $\sqrt x$ | $\dfrac{1}{2\sqrt x}$ |
 
 三个不常用的记号：$\sec x=\dfrac{1}{\cos x}$，$\csc x=\dfrac{1}{\sin x}$，$\cot x=\dfrac{\cos x}{\sin x}=\dfrac{1}{\tan x}$。记不住导数公式时可以换成倒数再求导，但要**一一对应**：$\sec$ 换 $\cos$、$\csc$ 换 $\sin$、$\cot$ 换 $\tan$，不要一律换成 $\cos$。
+
+**四则法则**：$(u\pm v)'=u'\pm v'$，$(Cu)'=Cu'$（常数倍，系数照抄，$C$ 为常数），$(uv)'=u'v+uv'$，$\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^{2}}$。
 
 ### 三个"看起来复杂但一步就能出"的式子
 
