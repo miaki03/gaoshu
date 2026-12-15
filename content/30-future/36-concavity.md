@@ -286,9 +286,9 @@ $$L(t)=f(x)+\frac{f(y)-f(x)}{y-x}(t-x),$$
 
 | 类型 | 判据 | 结果 |
 | --- | --- | --- |
-| 铅直 | $\lim\limits_{x\to a}f=\infty$ | $x=a$ |
-| 水平 | $\lim\limits_{x\to\pm\infty}f=b$ | $y=b$ |
-| 斜 | $a=\lim\dfrac{f}{x}\ne0$，$b=\lim(f-ax)$ | $y=ax+b$ |
+| 铅直 | 在某可疑点 $a$ 处，$\lim\limits_{x\to a^{+}}f=\infty$ 或 $\lim\limits_{x\to a^{-}}f=\infty$（**单侧**，任一侧即可） | $x=a$ |
+| 水平 | $\lim\limits_{x\to+\infty}f=b$ 或 $\lim\limits_{x\to-\infty}f=b$（两个方向各查一次，可不同） | $y=b$ |
+| 斜 | 对 $x\to+\infty$（或 $x\to-\infty$）：$a=\lim\dfrac{f(x)}{x}\ne0$，且 $b=\lim\bigl[f(x)-ax\bigr]$ 存在 | $y=ax+b$ |
 
 ## 作业对应
 

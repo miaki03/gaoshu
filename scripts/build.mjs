@@ -42,13 +42,17 @@ function parseFrontMatter(raw) {
 /* ---------------- math ---------------- */
 function renderMath(tex, display) {
   try {
-    return katex.renderToString(tex, {
+    const html = katex.renderToString(tex, {
       displayMode: display,
       throwOnError: false,
       strict: false,
       trust: false,
       output: 'html',
     });
+    // throwOnError:false 时 KaTeX 不抛异常，只把错误塞进 html（class="katex-error"）。
+    // 以前这种坏公式不会进 warn，--strict 也拦不住；现在统一记为警告。
+    if (html.includes('katex-error')) warnOnce('KaTeX 语法错误: ' + String(tex).replace(/\s+/g, ' ').slice(0, 80));
+    return html;
   } catch (e) {
     warnOnce('KaTeX 渲染失败: ' + tex.slice(0, 60));
     return `<code class="math-error">${escapeHtml(tex)}</code>`;
@@ -575,7 +579,7 @@ for (const part of nav) {
     const exportBar = nProblems
       ? `<section class="ch-block export-bar"><h2>导出题单</h2>
         <p>把本章 <strong>${nProblems}</strong> 道题导出成 Markdown（只含题干、不含答案），方便你和 AI 逐个讨论。</p>
-        <p><a class="btn" href="${url('c/' + ch.id)}/problems.md" download>下载本章题单（.md）</a></p>
+        <p><a class="btn" href="${url('c/' + ch.id)}problems.md" download>下载本章题单（.md）</a></p>
         <p class="muted">用法：把文件内容粘给 AI，附一句"这是我的作业，我卡在第几题，别直接给答案，先问我卡在哪"。</p></section>`
       : '';
 
