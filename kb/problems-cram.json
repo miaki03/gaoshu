@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cram-0-1",
+    "page": "cram",
+    "level": "易",
+    "answer": "3",
+    "expect": 3,
+    "verify": "lim(lambda x: sin(3*x)/x, 0)",
+    "note": "第 0 天摸底：sin3x/x = (sin3x/3x)·3 → 3",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-0-2",
+    "page": "cram",
+    "level": "易",
+    "answer": "0",
+    "expect": 0,
+    "verify": "d1(lambda x: x**3-3*x, 1)",
+    "note": "第 0 天摸底：y'=3x²−3，x=1 处为 0",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-0-3",
+    "page": "cram",
+    "level": "易",
+    "answer": "1",
+    "expect": 1,
+    "verify": "integ(lambda x: 2*x, 0, 1)",
+    "note": "第 0 天摸底：∫₀¹2x dx = [x²]₀¹ = 1",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-f-01",
+    "page": "cram-fill",
+    "level": "易",
+    "answer": "1/400",
+    "expect": 0.0025,
+    "verify": "d1(lambda x: sqrt(x), 4) * 0.01",
+    "note": "填 4 同类：y'=1/(2√x)，在 x=4 处为 1/4，乘 dx=0.01 得 1/400",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-f-02",
+    "page": "cram-fill",
+    "level": "中",
+    "answer": "2e ≈ 5.4366",
+    "expect": 5.43656365691809,
+    "verify": "d1(lambda x: exp(x*x)-1, 1)",
+    "note": "填 13 同类：Φ(x)=∫₀^{x²}e^t dt=e^{x²}−1，Φ'(x)=2x e^{x²}，x=1 处为 2e",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-f-03",
+    "page": "cram-fill",
+    "level": "中",
+    "answer": "1/6",
+    "expect": 0.16666666666666666,
+    "verify": "integ(lambda x: sqrt(x)-x, 0, 1)",
+    "note": "填 12 同类：交点 0、1，√x 在上，∫₀¹(√x−x)dx=2/3−1/2=1/6",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-c-01",
+    "page": "cram-choice",
+    "level": "中",
+    "answer": "错（反例：|x| 在 0 处连续但不可导）",
+    "expect": 1,
+    "verify": "float(abs(lim(lambda x: abs(x), 0)) < 1e-9 and abs(lim(lambda h: abs(h)/h, 0, side='left') + 1) < 1e-6 and abs(lim(lambda h: abs(h)/h, 0, side='right') - 1) < 1e-6)",
+    "note": "|x| 在 0 处极限为 0（连续），但左导数 −1、右导数 1 不相等 → 连续推不出可导",
+    "verifyKind": "proxy"
+  },
+  {
+    "id": "cram-c-02",
+    "page": "cram-choice",
+    "level": "中",
+    "answer": "错（反例：x³，f'(0)=0 但不是极值点）",
+    "expect": 1,
+    "verify": "float(abs(d1(lambda x: x**3, 0)) < 1e-9 and d1(lambda x: x**3, -1e-3) > 0 and d1(lambda x: x**3, 1e-3) > 0)",
+    "note": "x³ 在 0 处 f'=0，但两侧导数都为正、函数单调增，0 不是极值点",
+    "verifyKind": "proxy"
+  },
+  {
+    "id": "cram-s-01",
+    "page": "cram-calc",
+    "level": "中",
+    "answer": "1/2",
+    "expect": 0.5,
+    "verify": "lim(lambda x: (exp(x)-1-x)/(x*x), 0)",
+    "note": "算 1 同类：0/0 型，洛必达一次得 (e^x−1)/(2x) → 1/2",
+    "verifyKind": "numeric"
+  },
+  {
+    "id": "cram-s-02",
+    "page": "cram-calc",
+    "level": "中",
+    "answer": "π/2",
+    "expect": 1.5707963267948966,
+    "verify": "pi * integ(lambda x: x, 0, 1)",
+    "note": "算 4 同类：圆盘法 V=π∫₀¹(√x)²dx=π∫₀¹x dx=π/2",
+    "verifyKind": "numeric"
+  }
+]

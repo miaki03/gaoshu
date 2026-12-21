@@ -168,5 +168,307 @@
     "verify": "d1(lambda x: 2 * (sqrt(x + 1) - log(1 + sqrt(x + 1))), 3.0)",
     "verifyKind": "numeric",
     "note": "对结果求导应回到 1/(1+√(x+1))；x=3 时被积函数 = 1/3。令 t=√(x+1)、x=t²−1、dx=2t dt"
+  },
+  {
+    "id": "cram-f1",
+    "page": "cram-fill",
+    "claim": "填 1 例：$(x\\to0)$ $x^{2}\\sin\\frac1x\\to0$（无穷小 × 有界量）",
+    "answer": "0",
+    "expect": 1,
+    "verify": "float(max(abs(h*h*sin(1/h)) for h in [1e-2,1e-3,1e-4,1e-5]) <= 1e-3)",
+    "verifyKind": "proxy",
+    "note": "|x²sin(1/x)| ≤ x²，网格上验证其上界随 x→0 趋于 0；振荡型不能用数值外推"
+  },
+  {
+    "id": "cram-f2",
+    "page": "cram-fill",
+    "claim": "填 2 例：$\\lim\\limits_{x\\to1}\\frac{x^{3}-1}{x-1}=3$（令 $t=x-1$）",
+    "answer": "3",
+    "expect": 3,
+    "verify": "lim(lambda x: (x**3-1)/(x-1), 1)",
+    "verifyKind": "numeric",
+    "note": "t=x−1 后 (1+t)³−1 = 3t+3t²+t³，除以 t 得 3+3t+t²→3"
+  },
+  {
+    "id": "cram-f3",
+    "page": "cram-fill",
+    "claim": "填 3 例：$f(x)=\\{x^{2}+b\\ (x\\le1);\\ ax\\ (x>1)\\}$ 连续且可导 ⇒ $a=2,\\ b=1$",
+    "answer": "a=2，b=1",
+    "expect": 1,
+    "verify": "float(abs((1+1) - 2*1) < 1e-12 and abs(d1(lambda x: x*x+1, 1) - 2) < 1e-6)",
+    "verifyKind": "proxy",
+    "note": "连续：左极限 1+b 等于右极限 a（a=2 时 1+b=2 ⇒ b=1）；可导：左导数 2 等于右导数 a"
+  },
+  {
+    "id": "cram-f4",
+    "page": "cram-fill",
+    "claim": "填 4 例：$y=\\sin x$ 在 $x=\\frac\\pi4$ 处、$dx=0.1$ 时 $dy=\\frac{\\sqrt2}{20}$",
+    "answer": "√2/20 ≈ 0.0707",
+    "expect": 0.07071067811865475,
+    "verify": "cos(pi/4) * 0.1",
+    "verifyKind": "numeric",
+    "note": "dy=f′(x₀)dx=cos(π/4)·0.1"
+  },
+  {
+    "id": "cram-f5",
+    "page": "cram-fill",
+    "claim": "填 5 例：$y=\\ln\\cos x$ 在 $x=\\frac\\pi4$ 处导数为 $-1$",
+    "answer": "-1",
+    "expect": -1,
+    "verify": "d1(lambda x: log(cos(x)), pi/4)",
+    "verifyKind": "numeric",
+    "note": "链式法则：y′= −sin x / cos x = −tan x，tan(π/4)=1"
+  },
+  {
+    "id": "cram-f6",
+    "page": "cram-fill",
+    "claim": "填 6 例：$x^{3}-3x+1=0$ 恰有 3 个实根",
+    "answer": "3 个",
+    "expect": 3,
+    "verify": "(lambda f: float((f(-2)*f(-1)<0) + (f(-1)*f(0)<0) + (f(0)*f(1)<0) + (f(1)*f(2)<0)))(lambda x: x**3-3*x+1)",
+    "verifyKind": "proxy",
+    "note": "f(-2)=-1、f(-1)=3、f(0)=1、f(1)=-1、f(2)=3：三个相邻区间异号 ⇒ 至少 3 根；三次多项式最多 3 根"
+  },
+  {
+    "id": "cram-f7",
+    "page": "cram-fill",
+    "claim": "填 7 例：$f(x)=x^{3}-3x^{2}+1$ 在 $[0,3]$ 上最大值 1、最小值 $-3$",
+    "answer": "最大值 1，最小值 −3",
+    "expect": 1,
+    "verify": "(lambda v: float(abs(max(v)-1) < 1e-12 and abs(min(v)+3) < 1e-12))([0-0+1, 8-12+1, 27-27+1])",
+    "verifyKind": "proxy",
+    "note": "候选点 0、2、3：f=1、−3、1；端点常赢"
+  },
+  {
+    "id": "cram-f8",
+    "page": "cram-fill",
+    "claim": "填 8 例：$y=xe^{-x}$ 的拐点是 $(2,2e^{-2})$",
+    "answer": "(2, 2e^{-2})",
+    "expect": 0,
+    "verify": "d2(lambda x: x*exp(-x), 2)",
+    "verifyKind": "proxy",
+    "note": "y″=e^{-x}(x−2)，x=2 处 y″=0 且两侧变号；纵坐标 y(2)=2e^{-2}（此处验 y″=0）"
+  },
+  {
+    "id": "cram-f9",
+    "page": "cram-fill",
+    "claim": "填 9 例：$f(x)=x-\\ln x$ 在 $(0,1)$ 递减、$(1,+\\infty)$ 递增",
+    "answer": "减 (0,1)，增 (1,+∞)",
+    "expect": 1,
+    "verify": "float(d1(lambda x: x-log(x), 0.5) < 0 and d1(lambda x: x-log(x), 2) > 0)",
+    "verifyKind": "proxy",
+    "note": "f′=1−1/x=(x−1)/x，0<x<1 时为负、x>1 时为正"
+  },
+  {
+    "id": "cram-f10",
+    "page": "cram-fill",
+    "claim": "填 10 例：$f(x)=x^{2}$ 在 $[1,3]$ 上满足拉格朗日的 $\\xi=2$",
+    "answer": "ξ=2",
+    "expect": 2,
+    "verify": "solve(lambda t: 2*t-4, 1, 3)",
+    "verifyKind": "numeric",
+    "note": "f′(ξ)=(9−1)/(3−1)=4 ⇒ 2ξ=4 ⇒ ξ=2∈(1,3)"
+  },
+  {
+    "id": "cram-f11",
+    "page": "cram-fill",
+    "claim": "填 11 例：$\\int x f'(x^{2})dx=\\frac12f(x^{2})+C$",
+    "answer": "(1/2)f(x²)+C",
+    "expect": 0,
+    "verify": "d1(lambda x: 0.5*sin(x*x), 1.3) - 1.3*cos(1.3*1.3)",
+    "verifyKind": "numeric",
+    "note": "取 f=sin 验算：对 ½sin(x²) 求导应得 x cos(x²)；两式在 x=1.3 处相减为 0"
+  },
+  {
+    "id": "cram-f12",
+    "page": "cram-fill",
+    "claim": "填 12 例：$y=x^{2}$ 与 $y=2x$ 围成的面积是 $\\frac43$",
+    "answer": "4/3",
+    "expect": 1.3333333333333333,
+    "verify": "integ(lambda x: 2*x - x*x, 0, 2)",
+    "verifyKind": "numeric",
+    "note": "交点 0、2；直线在上，∫₀²(2x−x²)dx=x²−x³/3=[4−8/3]=4/3"
+  },
+  {
+    "id": "cram-f13",
+    "page": "cram-fill",
+    "claim": "填 13 例：$\\Phi(x)=\\int_0^{x^{2}}\\sin t\\,dt$ 时 $\\Phi'(1)=2\\sin1$",
+    "answer": "2sin1 ≈ 1.6829",
+    "expect": 1.682941969615793,
+    "verify": "d1(lambda x: 1-cos(x*x), 1)",
+    "verifyKind": "numeric",
+    "note": "Φ(x)=1−cos(x²)，Φ′=2x sin(x²)，x=1 处为 2sin1"
+  },
+  {
+    "id": "cram-f14",
+    "page": "cram-fill",
+    "claim": "填 14 例：$\\int_{-2}^{2}(x^{3}+\\sqrt{4-x^{2}})dx=2\\pi$",
+    "answer": "2π",
+    "expect": 6.283185307179586,
+    "verify": "integ(lambda x: x**3 + sqrt(4-x*x), -2, 2)",
+    "verifyKind": "numeric",
+    "tol": 0.001,
+    "note": "x³ 是奇函数、对称区间积分为 0；√(4−x²) 是半径 2 的上半圆，面积 2π"
+  },
+  {
+    "id": "cram-f15",
+    "page": "cram-fill",
+    "claim": "填 15 例：$\\int_0^1 xe^{x}dx=1$",
+    "answer": "1",
+    "expect": 1,
+    "verify": "integ(lambda x: x*exp(x), 0, 1)",
+    "verifyKind": "numeric",
+    "note": "分部：∫₀¹xe^x dx=[xe^x]₀¹−∫₀¹e^x dx=e−(e−1)=1"
+  },
+  {
+    "id": "cram-c1",
+    "page": "cram-choice",
+    "claim": "选 1 例：$f(x)=\\frac{|x|}{x}$ 在 0 处左极限 −1、右极限 1，故极限不存在",
+    "answer": "不存在（左 −1，右 1）",
+    "expect": 1,
+    "verify": "float(abs(lim(lambda x: abs(x)/x, 0, side='left') + 1) < 1e-6 and abs(lim(lambda x: abs(x)/x, 0, side='right') - 1) < 1e-6)",
+    "verifyKind": "proxy",
+    "note": "左右极限都存在但不相等 ⇒ 双侧极限不存在"
+  },
+  {
+    "id": "cram-c2",
+    "page": "cram-choice",
+    "claim": "选 2 例：$f(x)=x^{2}-4x+3$ 在 $[0,4]$ 上满足罗尔条件的 $\\xi=2$",
+    "answer": "ξ=2",
+    "expect": 2,
+    "verify": "solve(lambda x: 2*x-4, 0, 4)",
+    "verifyKind": "numeric",
+    "note": "f(0)=f(4)=3；f′=2x−4=0 ⇒ x=2∈(0,4)"
+  },
+  {
+    "id": "cram-c3",
+    "page": "cram-choice",
+    "claim": "选 3 例：$\\sin(x^{2})=x^{2}-\\frac{x^{6}}6+o(x^{6})$",
+    "answer": "x²−x⁶/6+o(x⁶)",
+    "expect": 0,
+    "verify": "lim(lambda x: (sin(x*x) - (x*x - x**6/6)) / x**8, 0)",
+    "verifyKind": "numeric",
+    "note": "把 sin u 展开里的 u 整体换成 x²；余项比 x⁸ 更高阶（更强于 o(x⁶)）"
+  },
+  {
+    "id": "cram-c4",
+    "page": "cram-choice",
+    "claim": "选 4 例：$x^{3}$ 在 0 处 $f'=0$ 但不是极值点",
+    "answer": "不是极值点",
+    "expect": 1,
+    "verify": "float(abs(d1(lambda x: x**3, 0)) < 1e-9 and d1(lambda x: x**3, -1e-3) > 0 and d1(lambda x: x**3, 1e-3) > 0)",
+    "verifyKind": "proxy",
+    "note": "f′(0)=0，但两侧导数都为正 ⇒ 函数一直增，0 不是极值点"
+  },
+  {
+    "id": "cram-c5",
+    "page": "cram-choice",
+    "claim": "选 5 例：$f(x)=\\ln x$ 在定义域内 $f''=-1/x^{2}<0$，到处是凸的",
+    "answer": "凸（f″<0）",
+    "expect": 1,
+    "verify": "float(d2(lambda x: log(x), 2) < 0)",
+    "verifyKind": "proxy",
+    "note": "f″=−1/x² 恒负 ⇒ 开口向下，按本站口径叫凸"
+  },
+  {
+    "id": "cram-c6",
+    "page": "cram-choice",
+    "claim": "选 6 例：$y=e^{x}$ 有水平渐近线 $y=0$（$x\\to-\\infty$）",
+    "answer": "y=0",
+    "expect": 0,
+    "verify": "lim(lambda x: exp(-x), 'inf')",
+    "verifyKind": "numeric",
+    "note": "x→−∞ 时 e^x→0；另一侧 x→+∞ 趋于 +∞，没有第二条水平渐近线"
+  },
+  {
+    "id": "cram-c7",
+    "page": "cram-choice",
+    "claim": "选 7 例：$\\lim\\limits_{x\\to+\\infty}\\frac{x+\\sin x}{x}=1$，虽然洛必达条件③不满足",
+    "answer": "1",
+    "expect": 1,
+    "verify": "lim(lambda x: (x+sin(x))/x, 'inf')",
+    "verifyKind": "numeric",
+    "note": "导数之比 (1+cos x)/1 振荡无极限；原式拆成 1+sin x/x → 1"
+  },
+  {
+    "id": "cram-c8",
+    "page": "cram-choice",
+    "claim": "选 8 例：$\\frac{d}{dx}\\int_0^x t^{2}dt=x^{2}$，在 $x=2$ 处为 4",
+    "answer": "x²（x=2 处为 4）",
+    "expect": 4,
+    "verify": "d1(lambda x: x**3/3, 2)",
+    "verifyKind": "numeric",
+    "note": "∫₀ˣt²dt=x³/3，求导回 x²；先积后导不带 C"
+  },
+  {
+    "id": "cram-c9",
+    "page": "cram-choice",
+    "claim": "选 9 例：$\\int xe^{x}dx=(x-1)e^{x}+C$",
+    "answer": "(x−1)e^x+C",
+    "expect": 6.722533605507097,
+    "verify": "d1(lambda x: (x-1)*exp(x), 1.5)",
+    "verifyKind": "numeric",
+    "note": "答案求导应回到 xe^x：在 x=1.5 处为 1.5e^1.5≈6.7225"
+  },
+  {
+    "id": "cram-c10",
+    "page": "cram-choice",
+    "claim": "选 10 例：$\\int_0^1x\\,dx=\\frac12$，换成 $t$ 也一样（哑变量）",
+    "answer": "1/2",
+    "expect": 0.5,
+    "verify": "integ(lambda x: x, 0, 1)",
+    "verifyKind": "numeric",
+    "note": "定积分的值与积分变量用什么字母无关"
+  },
+  {
+    "id": "cram-s1",
+    "page": "cram-calc",
+    "claim": "算 1 示范：$\\lim\\limits_{x\\to0}\\frac{\\int_0^x\\ln(1+t)dt}{x^{2}}=\\frac12$",
+    "answer": "1/2",
+    "expect": 0.5,
+    "verify": "lim(lambda x: ((1+x)*log(1+x) - x) / (x*x), 0)",
+    "verifyKind": "numeric",
+    "note": "洛必达一次得 ln(1+x)/(2x)，再由 ln(1+x)~x 得 1/2；∫₀ˣln(1+t)dt=(1+x)ln(1+x)−x 可用来直接复算"
+  },
+  {
+    "id": "cram-s2",
+    "page": "cram-calc",
+    "claim": "算 2 示范：$\\int\\frac{dx}{x+\\sqrt x}=2\\ln(1+\\sqrt x)+C$",
+    "answer": "2ln(1+√x)+C",
+    "expect": 0.2113248654051871,
+    "verify": "d1(lambda x: 2*log(1+sqrt(x)), 3)",
+    "verifyKind": "numeric",
+    "note": "令 t=√x、x=t²、dx=2t dt，约去 t 后得 2∫dt/(t+1)；在 x=3 处导数应为 1/(3+√3)≈0.21132"
+  },
+  {
+    "id": "cram-s3",
+    "page": "cram-calc",
+    "claim": "算 3 示范：$\\int_0^1x^{2}\\sqrt{1-x^{2}}dx=\\frac\\pi{16}$",
+    "answer": "π/16",
+    "expect": 0.19634954084936207,
+    "verify": "integ(lambda x: x*x*sqrt(1-x*x), 0, 1)",
+    "verifyKind": "numeric",
+    "tol": 0.001,
+    "note": "x=sin t、换限 0→π/2；sin²t cos²t=⅛(1−cos4t)，积出 π/16"
+  },
+  {
+    "id": "cram-s4",
+    "page": "cram-calc",
+    "claim": "算 4 示范：$y=x^{2}$ 与 $y=x$ 围成图形绕 $x$ 轴体积 $\\frac{2\\pi}{15}$",
+    "answer": "2π/15",
+    "expect": 0.41887902047863906,
+    "verify": "pi * integ(lambda x: x*x - x**4, 0, 1)",
+    "verifyKind": "numeric",
+    "note": "交点 0、1；外半径 x、内半径 x²；π∫(x²−x⁴)dx=π(1/3−1/5)=2π/15"
+  },
+  {
+    "id": "cram-s5",
+    "page": "cram-calc",
+    "claim": "算 5 示范：$x>0$ 时 $\\ln(1+x)>\\frac{x}{1+x}$",
+    "answer": "成立",
+    "expect": 1,
+    "verify": "float(min(log(1+x) - x/(1+x) for x in [0.01, 0.1, 0.5, 1, 2, 5]) > 0)",
+    "verifyKind": "proxy",
+    "note": "F(x)=ln(1+x)−x/(1+x)，F(0)=0、F′(x)=x/(1+x)²>0 ⇒ F 递增 ⇒ F>0；网格检验"
   }
 ]
