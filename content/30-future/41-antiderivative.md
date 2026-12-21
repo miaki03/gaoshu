@@ -316,12 +316,14 @@ $$f(1)=1^{2}+C=1+C=2\ \Longrightarrow\ C=1 .$$
 | $\dfrac{1}{\sqrt{1-x^{2}}}$ | $\arcsin x+C$ | $\lvert x\rvert<1$ |
 | $\dfrac{1}{\sqrt{x^{2}+a^{2}}}$ | $\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C$ | 用 [4.2 换元积分法](/s/4-2-substitution) 的三角代换 $x=a\tan t$ 能推出来，这一行不要求默写 |
 
-### 三条恒等式
+### 恒等式与验算（含两条微分形式）
 
 | 式子 | 用途 |
 | --- | --- |
 | $\left(\int f(x)dx\right)'=f(x)$ | 已知不定积分，求被积函数 |
 | $\int F'(x)dx=F(x)+C$ | 已知 $f'$，求 $f$（应用题第一步） |
+| $d\left(\int f(x)dx\right)=f(x)dx$ | 微分形式：求微分后要带 $dx$ |
+| $\int dF(x)=F(x)+C$ | 微分与积分抵消，但**要留 $+C$** |
 | 结果的导数 = 被积函数 | **验算任何一道积分题**，这一步不花钱 |
 
 ### 四种题型的起手式

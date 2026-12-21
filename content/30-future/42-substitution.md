@@ -276,6 +276,35 @@ $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\sqrt{x^{2}-4}-2\arccos\frac2x+C .$$
 :::
 :::
 
+## 三、根式代换：把根式整体令成 $t$
+
+三角代换去的是"平方和/平方差"型根号（$\sqrt{a^{2}-x^{2}}$ 等）。如果式子里是**一次根式**（$\sqrt{x}$、$\sqrt{ax+b}$ 这种），做法更简单：**把整个根式令成 $t$**。
+
+**四步**：
+
+1. 令 $t=\sqrt{ax+b}$（或 $t=\sqrt{x}$）；
+2. 两边平方反解 $x=\dfrac{t^{2}-b}{a}$；
+3. 由第 2 步求 $dx=\dfrac{2t}{a}\,dt$；
+4. 代进积分化成 $t$ 的有理式，积完把 $t$ 换回根式。
+
+**例 1：$\displaystyle\int\frac{dx}{1+\sqrt{x}}$。** 令 $t=\sqrt{x}$，则 $x=t^{2}$、$dx=2t\,dt$：
+
+$$\int\frac{dx}{1+\sqrt{x}}=\int\frac{2t}{1+t}\,dt=2\int\left(1-\frac{1}{1+t}\right)dt=2\left(t-\ln\lvert1+t\rvert\right)+C=2\left(\sqrt{x}-\ln(1+\sqrt{x})\right)+C .$$
+
+（$\frac{t}{1+t}=1-\frac{1}{1+t}$ 是假分式拆项，见 [4.1](/s/4-1-antiderivative)；$t\ge0$ 时 $1+t>0$，绝对值可去掉。）
+
+<!-- ex: 4.2-e1 -->
+
+**例 2：$\displaystyle\int\frac{dx}{1+\sqrt{x+1}}$。** 令 $t=\sqrt{x+1}$，则 $x=t^{2}-1$、$dx=2t\,dt$，同样化成 $2\int\dfrac{t}{1+t}dt=2\left(t-\ln(1+t)\right)+C$，回代 $t=\sqrt{x+1}$。
+
+<!-- ex: 4.2-e2 -->
+
+**什么时候用**：式子里只有一次根式、凑微分又凑不出内层导数时。高次根（$\sqrt[3]{x}$）同理，令 $t=\sqrt[3]{x}$、$x=t^{3}$。真题里考过：2025A-C9、2024B-S3（完整解答见真题页）。
+
+:::trap
+① 回代别停在 $t$；② $dx$ 跟着换（$t=\sqrt x$ 时 $dx=2t\,dt$，不是 $dt$）；③ 拆假分式时符号别丢（$\frac{t}{1+t}=1-\frac{1}{1+t}$）。
+:::
+
 ## 速查
 
 ### 常见凑微分对照表
@@ -314,6 +343,7 @@ $$\int\frac{\sqrt{x^{2}-4}}{x}dx=\sqrt{x^{2}-4}-2\arccos\frac2x+C .$$
 | $\sqrt{a^{2}-x^{2}}$ | 第二类：$x=a\sin t$ | 换 $x$、换 $dx$、去根号 |
 | $\sqrt{a^{2}+x^{2}}$ 或 $1+x^{2}$ 的幂 | 第二类：$x=a\tan t$ | 同上 |
 | $\sqrt{x^{2}-a^{2}}$ | 第二类：$x=a\sec t$ | 同上 |
+| 一次根式 $\sqrt{x}$、$\sqrt{ax+b}$ | 第三类：根式代换 | 令 $t=$ 根式整体，反解 $x$、换 $dx$ |
 
 ## 作业对应
 
