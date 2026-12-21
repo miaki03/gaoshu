@@ -195,9 +195,9 @@
     "claim": "填 3 例：$f(x)=\\{x^{2}+b\\ (x\\le1);\\ ax\\ (x>1)\\}$ 连续且可导 ⇒ $a=2,\\ b=1$",
     "answer": "a=2，b=1",
     "expect": 1,
-    "verify": "float(abs((1+1) - 2*1) < 1e-12 and abs(d1(lambda x: x*x+1, 1) - 2) < 1e-6)",
+    "verify": "(lambda f: float(abs(f(1) - f(1 + 1e-9)) < 1e-6 and abs((f(1) - f(1 - 1e-9)) / 1e-9 - (f(1 + 1e-9) - f(1)) / 1e-9) < 1e-3))(lambda x: x*x+1 if x <= 1 else 2*x)",
     "verifyKind": "proxy",
-    "note": "连续：左极限 1+b 等于右极限 a（a=2 时 1+b=2 ⇒ b=1）；可导：左导数 2 等于右导数 a"
+    "note": "把 a=2、b=1 代回成分段函数 f，验 x=1 处连续（左右函数值一致）且左右导数相等；不是验求解过程"
   },
   {
     "id": "cram-f4",
@@ -227,7 +227,7 @@
     "expect": 3,
     "verify": "(lambda f: float((f(-2)*f(-1)<0) + (f(-1)*f(0)<0) + (f(0)*f(1)<0) + (f(1)*f(2)<0)))(lambda x: x**3-3*x+1)",
     "verifyKind": "proxy",
-    "note": "f(-2)=-1、f(-1)=3、f(0)=1、f(1)=-1、f(2)=3：三个相邻区间异号 ⇒ 至少 3 根；三次多项式最多 3 根"
+    "note": "f(-2)=-1、f(-1)=3、f(0)=1、f(1)=-1、f(2)=3：(-2,-1)、(0,1)、(1,2) 三个相邻区间异号 ⇒ 至少 3 根；上界\"三次多项式最多 3 根\"靠次数，未由脚本验证"
   },
   {
     "id": "cram-f7",
@@ -237,17 +237,17 @@
     "expect": 1,
     "verify": "(lambda v: float(abs(max(v)-1) < 1e-12 and abs(min(v)+3) < 1e-12))([0-0+1, 8-12+1, 27-27+1])",
     "verifyKind": "proxy",
-    "note": "候选点 0、2、3：f=1、−3、1；端点常赢"
+    "note": "本项只复算三个候选点（0、2、3）的函数值 = 1、−3、1；驻点集 {0,2} 由 f′=3x(x−2) 手算，未由脚本验证"
   },
   {
     "id": "cram-f8",
     "page": "cram-fill",
     "claim": "填 8 例：$y=xe^{-x}$ 的拐点是 $(2,2e^{-2})$",
     "answer": "(2, 2e^{-2})",
-    "expect": 0,
-    "verify": "d2(lambda x: x*exp(-x), 2)",
+    "expect": 1,
+    "verify": "float(abs(d2(lambda x: x*exp(-x), 2)) < 1e-6 and d2(lambda x: x*exp(-x), 1.9) * d2(lambda x: x*exp(-x), 2.1) < 0)",
     "verifyKind": "proxy",
-    "note": "y″=e^{-x}(x−2)，x=2 处 y″=0 且两侧变号；纵坐标 y(2)=2e^{-2}（此处验 y″=0）"
+    "note": "y″=e^{-x}(x−2)：验 x=2 处 y″=0 且两侧变号；纵坐标 y(2)=2e^{-2} 未由脚本验证"
   },
   {
     "id": "cram-f9",
@@ -378,7 +378,7 @@
     "expect": 0,
     "verify": "lim(lambda x: exp(-x), 'inf')",
     "verifyKind": "numeric",
-    "note": "x→−∞ 时 e^x→0；另一侧 x→+∞ 趋于 +∞，没有第二条水平渐近线"
+    "note": "x→−∞ 时 e^x→0；脚本用 lim_{x→+∞}e^{-x}=0 验同一个极限（换元 x↦−x）。另一侧 x→+∞ 趋于 +∞，没有第二条水平渐近线"
   },
   {
     "id": "cram-c7",
@@ -388,7 +388,7 @@
     "expect": 1,
     "verify": "lim(lambda x: (x+sin(x))/x, 'inf')",
     "verifyKind": "numeric",
-    "note": "导数之比 (1+cos x)/1 振荡无极限；原式拆成 1+sin x/x → 1"
+    "note": "原式拆成 1+sin x/x → 1；导数之比 (1+cos x)/1 振荡无极限这部分未数值验证（振荡型不能用 lim 外推，见 AGENTS.md）"
   },
   {
     "id": "cram-c8",
